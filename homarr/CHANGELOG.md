@@ -1,5 +1,88 @@
 # Changelog
 
+## 2.15.0
+
+- Upgrading from upstream version 2.14.0 -> 2.15.0
+
+> Upstream v2.15.0: https://github.com/homarr-labs/homarr/releases/tag/v2.15.0
+>
+> # Homarr v2.15.0 — Docker-linked apps and faster boards
+>
+> Link Docker containers to your dashboard apps, monitor pfSense and Youtarr, and edit boards more comfortably on a phone. Boards load less JavaScript up front, with editor code loaded when you need it.
+>
+> ## Highlights
+>
+> ### Docker controls on App widgets
+>
+> Administrators can link an app to a Docker container in App settings. Import an app from Docker to save the link automatically. App widgets inherit the saved link and still support per-widget overrides. Hover or focus the app to reveal the control and see the container’s state. If the container or Docker endpoint is unavailable, the app link still opens. [#7498](https://github.com/homarr-labs/homarr/pull/7498)
+>
+> <img src="https://github.com/user-attachments/assets/4a542327-2bfe-4701-8319-f66dd357f832" alt="Homarr dashboard showing a Docker control on the hovered app" width="600">
+>
+> ### pfSense and Youtarr integrations
+>
+> - **pfSense** joins Firewall Monitoring with version, CPU, memory usage and interface traffic. CPU usage is also available in Statistics. Set up the pfSense REST API v2 package and a read-only API key. [Setup guide](https://github.com/homarr-labs/homarr/blob/5c397fde92a5717ab0b69869b5a41e7316b08df7/apps/docs/docs/integrations/pfsense/index.mdx) · [#7621](https://github.com/homarr-labs/homarr/pull/7621)
+> - **Youtarr** adds channel and video counts, storage usage, the last run’s downloads and failures, and Youtarr and yt-dlp versions to Statistics. Use Youtarr 1.94.0 or newer and a read-only status API key. [Setup guide](https://github.com/homarr-labs/homarr/blob/5c397fde92a5717ab0b69869b5a41e7316b08df7/apps/docs/docs/integrations/youtarr/index.mdx) · [#7665](https://github.com/homarr-labs/homarr/pull/7665)
+>
+> <img src="https://github.com/user-attachments/assets/30ab6220-0b1f-48e1-90bc-1d4f721f9ec5" alt="Firewall Monitoring showing pfSense version, CPU, memory and traffic" width="600">
+>
+> ### Lighter boards and smoother phone editing
+>
+> - Homarr prioritizes the active tab and visible side sections. Hovering or focusing another tab can warm up its widgets. Board editing, media and clipboard tools load on demand, with inline retry for failed editor downloads. Several management pages and widget previews also load less initial JavaScript. [#7653](https://github.com/homarr-labs/homarr/pull/7653) · [#7673](https://github.com/homarr-labs/homarr/pull/7673) · [#7701](https://github.com/homarr-labs/homarr/pull/7701)
+> - On phones, dragging a widget in edit mode keeps its action menu closed. Container edit buttons fit in narrow layouts, and the setup checklist leaves edit controls tappable. [#7714](https://github.com/homarr-labs/homarr/pull/7714) · [#7715](https://github.com/homarr-labs/homarr/pull/7715) · [#7716](https://github.com/homarr-labs/homarr/pull/7716)
+>
+> ## More fixes
+>
+> - **Boards** — Private instance home boards expose **Make public** where applicable. Signed-in users get Homarr’s recovery page when their home board is missing or inaccessible, including behind proxies that replace 404 pages. The Add content button now has a tooltip. [#7659](https://github.com/homarr-labs/homarr/pull/7659) · [#7472](https://github.com/homarr-labs/homarr/pull/7472) · [#7712](https://github.com/homarr-labs/homarr/pull/7712)
+> - **Releases, Sonarr and Plex** — The Releases widget centers the Docker import dialog and remembers which sections you opened in the current browser. Sonarr calendar details show the episode overview. Plex links open correctly in Plex-hosted Web and self-hosted instances. [#7713](https://github.com/homarr-labs/homarr/pull/7713) · [#7711](https://github.com/homarr-labs/homarr/pull/7711) · [#7669](https://github.com/homarr-labs/homarr/pull/7669)
+> - **Assistant and Custom Widgets** — Assistant messages are easier to read inside the widget, and stream errors explain when shared credits run out. Editing an invalid Workshop source URL keeps the setup fields visible so you can fix it in place. [#7672](https://github.com/homarr-labs/homarr/pull/7672) · [#7699](https://github.com/homarr-labs/homarr/pull/7699) · [#7658](https://github.com/homarr-labs/homarr/pull/7658)
+> - **Weather and air quality** — Open-Meteo city search and Air Quality requests time out even when the response body stalls. Logs include more context to help diagnose upstream failures. [#7677](https://github.com/homarr-labs/homarr/pull/7677)
+> - **Sign-in information** — Users can see their SSO provider, subject, email and Homarr groups on their user page. Administrators can also view those details for other users. [#7420](https://github.com/homarr-labs/homarr/pull/7420)
+>
+> ## Upgrading
+>
+> The Docker-linked app migration runs automatically on first start with SQLite or PostgreSQL. Existing apps retain their settings and can be linked later. Back up your Homarr data before upgrading. [#7498](https://github.com/homarr-labs/homarr/pull/7498)
+>
+> For container installs, Homarr now avoids stale Nginx proxy temporary subdirectories after an upgrade. The bundled Bun runtime is updated to 1.4.5. [#7635](https://github.com/homarr-labs/homarr/pull/7635) · [#7698](https://github.com/homarr-labs/homarr/pull/7698) · [#7687](https://github.com/homarr-labs/homarr/pull/7687)
+>
+> **Full changelog** · [v2.14.0…v2.15.0](https://github.com/homarr-labs/homarr/compare/v2.14.0...v2.15.0)
+>
+> <details>
+> <summary>Pull requests and contributor credits</summary>
+>
+> ### New
+> * fix(app-widget): reveal Docker controls on hover and show container state by @ajnart in https://github.com/homarr-labs/homarr/pull/7498
+> ### Fixed
+> * fix(assistant): restore readable widget message text by @ajnart in https://github.com/homarr-labs/homarr/pull/7672
+> * fix(boards): restore visibility control for private starter boards by @ajnart in https://github.com/homarr-labs/homarr/pull/7659
+> * fix(nginx): avoid stale proxy temp buckets after upgrades by @ajnart in https://github.com/homarr-labs/homarr/pull/7635
+> * fix(board): recover when the home board is unavailable by @ajnart in https://github.com/homarr-labs/homarr/pull/7472
+> ### Other changes
+> * perf(boards): prioritize active widgets and defer editor loading by @ajnart in https://github.com/homarr-labs/homarr/pull/7653
+> * fix(custom-widgets): keep source setup visible while editing invalid URLs by @xfdzcoder in https://github.com/homarr-labs/homarr/pull/7658
+> * feat(integrations): add Youtarr integration for the stats widget by @dialmaster in https://github.com/homarr-labs/homarr/pull/7665
+> * feat(users): show SSO sign-in details on the user page by @BharathLakkoju in https://github.com/homarr-labs/homarr/pull/7420
+> * fix(board): show a tooltip on the add content button by @ajnart in https://github.com/homarr-labs/homarr/pull/7712
+> * fix(releases): remember Docker import sections and center the dialog by @ajnart in https://github.com/homarr-labs/homarr/pull/7713
+> * fix(sonarr): show the episode overview in calendar details by @ajnart in https://github.com/homarr-labs/homarr/pull/7711
+> * fix(board): keep item actions closed during phone touch drags by @ajnart in https://github.com/homarr-labs/homarr/pull/7714
+> * fix(board): fit container edit buttons on phones by @ajnart in https://github.com/homarr-labs/homarr/pull/7715
+> * fix(board): keep the setup checklist clear of phone edit controls by @ajnart in https://github.com/homarr-labs/homarr/pull/7716
+> * fix(widgets): improve Open-Meteo timeout handling and logging by @ajnart in https://github.com/homarr-labs/homarr/pull/7677
+> * fix(assistant): explain shared credits in stream errors by @ajnart in https://github.com/homarr-labs/homarr/pull/7699
+> * fix(renovate): keep the catalog compiler API on TypeScript 6 by @ajnart in https://github.com/homarr-labs/homarr/pull/7700
+> * refactor(boards): move grid engine to @homarr/boards/grid by @spkesDE in https://github.com/homarr-labs/homarr/pull/7682
+> * perf: reduce management and widget preview startup JavaScript by @ajnart in https://github.com/homarr-labs/homarr/pull/7701
+> * feat(integrations): add pfSense integration by @grregis in https://github.com/homarr-labs/homarr/pull/7621
+> * fix(plex): build correct Plex Web links for hosted and self-hosted URLs by @manuel-rw in https://github.com/homarr-labs/homarr/pull/7669
+> * perf(board): ship less JavaScript on board page load by @ajnart in https://github.com/homarr-labs/homarr/pull/7673
+>
+> ## New Contributors
+> * @dialmaster made their first contribution in https://github.com/homarr-labs/homarr/pull/7665
+> * @BharathLakkoju made their first contribution in https://github.com/homarr-labs/homarr/pull/7420
+> * @grregis made their first contribution in https://github.com/homarr-labs/homarr/pull/7621
+>
+> </details>
+
 ## 2.14.0
 
 - Upgrading from upstream version 2.13.1 -> 2.14.0
