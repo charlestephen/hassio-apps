@@ -2,7 +2,7 @@
 
 Thin Home Assistant wrapper around the LinuxServer.io
 [Speedtest Tracker](https://github.com/alexjustesen/speedtest-tracker) image
-(`1.15.1`). It runs scheduled Ookla speed tests and keeps the history in the
+(`1.15.3`). It runs scheduled Ookla speed tests and keeps the history in the
 PostgreSQL app from this repository.
 
 ## Quick start

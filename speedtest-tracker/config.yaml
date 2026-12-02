@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration
 name: "Speedtest Tracker"
-version: "1.15.1"
+version: "1.15.3"
 slug: speedtest-tracker
 description: >-
   Scheduled internet speed tests with history and charts, stored in the PostgreSQL app.

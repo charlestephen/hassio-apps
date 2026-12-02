@@ -1,5 +1,112 @@
 # Changelog
 
+## 3.3
+
+- Upgrading from upstream version 2.253 -> 3.3
+
+> Upstream v3.3: https://github.com/NeySlim/ultimate-ca-manager/releases/tag/v3.3
+>
+> UCM 3.3 is a corrective build of UCM 3.0 Phare. It fixes a 3.2 problem that could leave the interface stuck loading when it is opened from outside the local network: if you run 3.2, update.
+>
+> ## Fixes
+>
+> - **Pages stuck loading after the 3.2 update.** Opened from an address outside the local network (a public IPv6 address, for instance), the 3.2 interface fetched enough of its own files at once to use up the rate limit, and the API then answered 429, leaving pages loading. The interface's own files (scripts, styles, fonts) no longer count against the rate limits; the API and the protocols keep theirs.
+> - **Release notes in Settings > Updates** with long command lines no longer spread under the automatic updates settings beside them; a long line scrolls inside its own block.
+> - **The "What's new" window** shown after an update scrolls a long command line inside its block instead of scrolling the whole text sideways.
+> - **Long email addresses** in the account menu, a request's details and a template's subject wrap after their @, dots or hyphens instead of being cut in the middle of a word.
+> - **Certificate Tools > SSL Converter:** a download button that names a long file wraps inside its group on a narrow screen.
+> - **Overview day counts on SQLite:** an expiration, issuance or health event in the last half millisecond of the 29th, 30th or 31st of a month now counts on its own UTC day, as the filtered certificate list shows it.
+>
+> ## Improved
+>
+> - **Chinese interface:** about a thousand strings reviewed, with consistent terms that follow the GB/T 20518-2018 standard, and four sentences whose meaning was lost restored (#460, thanks @sdjnmxd).
+>
+> ## Docker image
+>
+> - The image now applies the Debian security and bug-fix updates published when it is built, instead of keeping those of its base image.
+>
+> **Full list of changes:** [CHANGELOG.md](https://github.com/NeySlim/ultimate-ca-manager/blob/v3.3/CHANGELOG.md)
+>
+> **Upgrading:** [UPGRADE.md](https://github.com/NeySlim/ultimate-ca-manager/blob/v3.3/UPGRADE.md)
+>
+> ---
+>
+> ## Installation
+>
+> ### Docker (Recommended)
+> ```bash
+> # From Docker Hub
+> docker pull neyslim/ultimate-ca-manager:3.3
+>
+> # Or from GitHub Container Registry
+> docker pull ghcr.io/neyslim/ultimate-ca-manager:3.3
+>
+> # Run: /etc/ucm keeps master.key, without it the stored keys cannot be read again
+> docker run -d -p 8443:8443 -p 8080:8080 \
+>   -v ucm-data:/opt/ucm/data -v ucm-config:/etc/ucm \
+>   --restart unless-stopped \
+>   --name ucm neyslim/ultimate-ca-manager:3.3
+> ```
+>
+> ### Debian/Ubuntu
+> ```bash
+> wget https://github.com/NeySlim/ultimate-ca-manager/releases/download/v3.3/ucm_3.3_all.deb
+> sudo dpkg -i ucm_3.3_all.deb
+> sudo apt-get install -f
+> ```
+>
+> ### Fedora
+> ```bash
+> wget https://github.com/NeySlim/ultimate-ca-manager/releases/download/v3.3/ucm-3.3-1.fc43.noarch.rpm
+> sudo dnf install ./ucm-3.3-1.fc43.noarch.rpm
+> ```
+>
+> ### RHEL, AlmaLinux, Rocky Linux 9
+> ```bash
+> wget https://github.com/NeySlim/ultimate-ca-manager/releases/download/v3.3/ucm-el9-3.3-1.el9.noarch.rpm
+> sudo dnf install ./ucm-el9-3.3-1.el9.noarch.rpm
+> ```
+>
+> ### RHEL, AlmaLinux, Rocky Linux 10
+> ```bash
+> wget https://github.com/NeySlim/ultimate-ca-manager/releases/download/v3.3/ucm-el10-3.3-1.el10.noarch.rpm
+> sudo dnf install ./ucm-el10-3.3-1.el10.noarch.rpm
+> ```
+>
+> ### FIPS mode
+> The `-fips` image runs on the OpenSSL FIPS Provider 3.5.9 (CMVP certificate #5586), which approves ML-DSA, Ed25519 and Ed448; the packages run on the FIPS module of RHEL 9 (#5573) or Ubuntu 24.04 (#5115), which do not. Full guide: [FIPS Mode](https://github.com/NeySlim/ultimate-ca-manager/wiki/FIPS-Mode).
+>
+> Docker, any Linux host (amd64, arm64):
+> ```bash
+> docker run -d -p 8443:8443 -e UCM_FIPS=1 \
+>   -v ucm-data:/opt/ucm/data -v ucm-config:/etc/ucm \
+>   --name ucm neyslim/ultimate-ca-manager:3.3-fips
+> ```
+>
+> Ubuntu 24.04 with Ubuntu Pro (`sudo pro enable fips`, then reboot). The binary certified under #5115 is the one of Ubuntu Pro's `fips` stream; `fips-updates` carries later, patched versions that are not the certified binary:
+> ```bash
+> sudo apt-get install -y gcc pkg-config python3-dev python3-venv libpq-dev libxml2-dev libxslt1-dev \
+>     zlib1g-dev libssl-dev libxmlsec1-dev libxmlsec1t64-openssl rustc-1.91 cargo-1.91
+> sudo install -d -m 750 /etc/ucm && echo 'UCM_FIPS_BUILD=1' | sudo tee /etc/ucm/ucm.env
+> sudo apt install ./ucm_3.3_all.deb
+> ```
+>
+> RHEL, AlmaLinux, Rocky Linux 9 (`sudo fips-mode-setup --enable`, then reboot; on RHEL, enable CodeReady Builder instead of CRB):
+> ```bash
+> sudo dnf config-manager --set-enabled crb
+> sudo dnf install -y python3.12-devel gcc pkgconf-pkg-config libpq-devel libxml2-devel libxslt-devel \
+>     openssl-devel xmlsec1-devel xmlsec1-openssl libtool-ltdl-devel rust cargo
+> sudo install -d -m 750 /etc/ucm && echo 'UCM_FIPS_BUILD=1' | sudo tee /etc/ucm/ucm.env
+> sudo dnf install ./ucm-el9-3.3-1.el9.noarch.rpm
+> ```
+>
+> The package builds its crypto libraries against the system OpenSSL (about five minutes), sets `UCM_FIPS=1` on a host in FIPS mode and prints a readiness report. Fedora, Debian and other distributions are not supported in FIPS mode: use the Docker image.
+>
+> ### Silent/Automated Install
+> …
+>
+> 12 older upstream releases omitted.
+
 ## 2.253
 
 - Upgrading from upstream version 2.252-1 -> 2.253

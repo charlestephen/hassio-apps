@@ -170,5 +170,5 @@ List of `NAME=value` strings exported into the Traefik process environment
 - App version tracks the bundled Traefik release (bumped by this repository’s
   upstream tracker when [traefik/traefik](https://github.com/traefik/traefik)
   publishes a new stable tag). Wrapper-only fixes append a suffix (e.g.
-  `3.7.18-1`) so Supervisor downloads a new image — it will not re-pull an
+  `3.8.0-1`) so Supervisor downloads a new image — it will not re-pull an
   unchanged version string.

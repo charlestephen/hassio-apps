@@ -3,13 +3,13 @@
 #
 # ARGs used in FROM must be declared before the first FROM (BuildKit).
 ARG BUILD_FROM=alpine:3.24
-ARG VICTORIA_LOGS_VERSION=v1.53.0
+ARG VICTORIA_LOGS_VERSION=1.55.0
 
 FROM docker.io/victoriametrics/victoria-logs:${VICTORIA_LOGS_VERSION} AS upstream
 
 FROM ${BUILD_FROM}
 
-ARG VICTORIA_LOGS_VERSION=v1.53.0
+ARG VICTORIA_LOGS_VERSION=1.55.0
 ENV VICTORIA_LOGS_VERSION=${VICTORIA_LOGS_VERSION}
 
 # hadolint ignore=DL3018

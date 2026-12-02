@@ -1,7 +1,7 @@
 name: Valkey
 description: Valkey is an open source, Redis-protocol-compatible in-memory key-value store, used here as a cache/session backend for other apps (e.g. Akvorado).
 url: https://github.com/charlestephen/hassio-apps/tree/main/valkey
-version: "9.1.4"
+version: "9.2.1"
 stage: stable
 homeassistant: "2026.6.0"
 slug: valkey

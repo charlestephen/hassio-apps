@@ -2,7 +2,7 @@
 
 Thin Home Assistant wrapper around the
 [traefik-certs-dumper](https://github.com/kereis/traefik-certs-dumper) image
-(`1.8.32`). It reads the certificates Traefik stores in `acme.json` and writes
+(`1.8.34`). It reads the certificates Traefik stores in `acme.json` and writes
 them as PEM files into the Home Assistant `ssl` folder, so other apps can use
 them.
 

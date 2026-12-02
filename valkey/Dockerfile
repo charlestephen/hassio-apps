@@ -1,4 +1,4 @@
-ARG BUILD_FROM=docker.io/valkey/valkey:9.1.4-alpine
+ARG BUILD_FROM=docker.io/valkey/valkey:9.2.1-alpine
 
 # Thin Home Assistant wrapper on Valkey's official image. Adds jq to read the
 # app options, then runs upstream's own valkey-server binary directly.
@@ -7,7 +7,7 @@ FROM ${BUILD_FROM}
 USER root
 RUN apk add --no-cache jq
 
-ARG VALKEY_VERSION=9.1.4
+ARG VALKEY_VERSION=9.2.1
 ENV VALKEY_VERSION=${VALKEY_VERSION}
 
 COPY --chmod=755 rootfs/ha-entrypoint.sh /ha-entrypoint.sh

@@ -1,5 +1,60 @@
 # Changelog
 
+## 1.15.9
+
+- Upgrading from upstream version 1.15.6 -> 1.15.9
+
+> Upstream v1.15.9: https://github.com/chr0nzz/traefik-manager/releases/tag/v1.15.9
+>
+> ## v1.15.9
+>
+> **Enhancements:**
+> - **[i18n]** Add Persian ([#260](https://github.com/chr0nzz/traefik-manager/pull/260), [#265](https://github.com/chr0nzz/traefik-manager/pull/265))
+> - **[i18n]** Translate the strings added since the last pass in every shipped language, so each one is complete again ([#263](https://github.com/chr0nzz/traefik-manager/pull/263))
+> - **[security]** Warn about the Traefik 3.7.20 and 3.8.0 advisories: Brotli memory exhaustion in the Compress middleware, trailing-dot hosts bypassing TLS option conflict detection, and provider credentials left in debug logs ([#261](https://github.com/chr0nzz/traefik-manager/pull/261))
+> - **[static]** Set the HTTP/3 advertised port from the entry point form, for when clients reach Traefik on a different port than it listens on ([#253](https://github.com/chr0nzz/traefik-manager/pull/253), thanks @stopspazzing)
+>
+> **Bug fixes:**
+> - **[ui]** Show the icon with its full gradient, so the outer dots fade to purple, in the browser tab, app icon, header and docs ([#269](https://github.com/chr0nzz/traefik-manager/pull/269))
+> - **[routes]** A route whose backend drops or rejects `HEAD` requests is no longer reported as down with a 502. The reachability check now retries once with `GET` and uses that answer ([#250](https://github.com/chr0nzz/traefik-manager/pull/250))
+> - **[static]** A refused save keeps the form open with what you typed, and keeps the Save button on single-section saves ([#254](https://github.com/chr0nzz/traefik-manager/pull/254))
+> - **[static]** An entry point address typed as a bare port (`8080`) is saved as `:8080`, and an invalid address is refused instead of stopping Traefik from starting ([#267](https://github.com/chr0nzz/traefik-manager/pull/267))
+>
+> **Documentation:**
+> - **[static, tm cli]** The HTTP/3 section notes that the tm CLI installer publishes `443:443/udp` when you enable HTTP/3 ([#252](https://github.com/chr0nzz/traefik-manager/pull/252), thanks @stopspazzing)
+> - **[mobile]** Google Play, App Store and Obtainium badges on the docs home page, the mobile page and the README, with a one-tap Obtainium install link for the Android app ([#255](https://github.com/chr0nzz/traefik-manager/pull/255), [#256](https://github.com/chr0nzz/traefik-manager/pull/256), [#257](https://github.com/chr0nzz/traefik-manager/pull/257))
+> - **[mobile]** Join the iOS beta on TestFlight from the README or the beta docs ([#258](https://github.com/chr0nzz/traefik-manager/pull/258))
+>
+> Upstream v1.15.8: https://github.com/chr0nzz/traefik-manager/releases/tag/v1.15.8
+>
+> ## v1.15.8
+>
+> **Bug fixes:**
+> - **[routes]** Deleting, disabling or switching the service of a route no longer removes a service that a route in another config file still uses ([#246](https://github.com/chr0nzz/traefik-manager/pull/246), thanks @jayhemnani9910)
+> - **[routes]** Re-enabling a route keeps edits made to its shared service while the route was disabled
+>
+> Upstream v1.15.7: https://github.com/chr0nzz/traefik-manager/releases/tag/v1.15.7
+>
+> ## v1.15.7
+>
+> **Enhancements:**
+> - **[static]** Explain under Enable HTTP/3 that it also needs the UDP port published and only works on TLS routers ([#233](https://github.com/chr0nzz/traefik-manager/pull/233), thanks @stopspazzing)
+>
+> **Bug fixes:**
+> - **[services]** Editing a weighted, mirroring or failover service no longer replaces every backend with `[object` ([#243](https://github.com/chr0nzz/traefik-manager/issues/243))
+> - **[routes]** Show the backend server name and Skip TLS Verification in the route details ([#230](https://github.com/chr0nzz/traefik-manager/discussions/230))
+> - **[logs]** Health checks on `/api/health` no longer add an INFO log line per check
+> - **[security]** Warn about Traefik advisories GHSA-xv5x-242w-7hf7 (fixed in 3.7.17 and 2.11.61) and GHSA-fh26-gfpp-7xxx (fixed in 3.7.14 and 2.11.58)
+> - **[i18n]** Add Korean to the language picker (thanks @WhiPaper)
+> - **[webui]** The server switcher list now scrolls when there are many agents ([#232](https://github.com/chr0nzz/traefik-manager/issues/232))
+> - **[static]** Title the entrypoint, resolver and plugin forms Edit when editing an existing item ([#235](https://github.com/chr0nzz/traefik-manager/pull/235), thanks @stopspazzing)
+> - **[webui]** Hide the no-authentication banner while a raw YAML or diff popout is open, so it no longer covers Save and Close ([#235](https://github.com/chr0nzz/traefik-manager/pull/235), thanks @stopspazzing)
+> - **[agent]** Build with Go 1.26.11 for the net/http advisory GO-2026-6859
+>
+> **Documentation:**
+> - **[static]** Add an HTTP/3 section covering UDP, TLS, `advertisedPort` and how to check it ([#234](https://github.com/chr0nzz/traefik-manager/pull/234), thanks @stopspazzing)
+> - **[tm-cli]** Document the HTTP/3 install option and the `python3-venv` requirement for the Linux service modes
+
 ## 1.15.6
 
 - Upgrading from upstream version 1.15.5 -> 1.15.6

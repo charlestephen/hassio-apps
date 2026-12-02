@@ -1,10 +1,10 @@
-ARG BUILD_FROM=lscr.io/linuxserver/speedtest-tracker:1.15.1
+ARG BUILD_FROM=lscr.io/linuxserver/speedtest-tracker:1.15.3
 
 # Thin Home Assistant wrapper on the LinuxServer.io image. Map the app options to
 # the variables the image reads, then hand over to its own init (s6-overlay).
 FROM ${BUILD_FROM}
 
-ARG SPEEDTEST_TRACKER_VERSION=1.15.1
+ARG SPEEDTEST_TRACKER_VERSION=1.15.3
 ENV SPEEDTEST_TRACKER_VERSION=${SPEEDTEST_TRACKER_VERSION}
 
 COPY --chmod=755 rootfs/ha-entrypoint.sh /ha-entrypoint.sh

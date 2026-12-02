@@ -3,7 +3,7 @@
 ## Overview
 
 This app is a thin wrapper on the official [`valkey/valkey`](https://github.com/valkey-io/valkey)
-image, `9.1.4`. [Valkey](https://valkey.io) is a Redis-protocol-compatible,
+image, `9.2.1`. [Valkey](https://valkey.io) is a Redis-protocol-compatible,
 in-memory key-value store maintained by the Linux Foundation under the
 BSD-3-Clause license. The wrapper maps app options to `valkey-server` CLI
 flags and runs upstream's own binary directly; data persists under `/data`.

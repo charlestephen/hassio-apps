@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/kereis/traefik-certs-dumper:1.8.32
+ARG BUILD_FROM=ghcr.io/kereis/traefik-certs-dumper:1.8.34
 
 # Thin Home Assistant wrapper on the kereis image. The image writes to a fixed
 # /output volume, which Home Assistant cannot replace with the ssl folder, so its
@@ -6,7 +6,7 @@ ARG BUILD_FROM=ghcr.io/kereis/traefik-certs-dumper:1.8.32
 # image's healthcheck looks for the process /usr/bin/dump, so the path stays.
 FROM ${BUILD_FROM}
 
-ARG TRAEFIK_CERTS_DUMPER_VERSION=1.8.32
+ARG TRAEFIK_CERTS_DUMPER_VERSION=1.8.34
 ENV TRAEFIK_CERTS_DUMPER_VERSION=${TRAEFIK_CERTS_DUMPER_VERSION}
 
 # hadolint ignore=DL3018,SC2016
