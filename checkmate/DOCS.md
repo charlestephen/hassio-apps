@@ -3,7 +3,7 @@
 ## Overview
 
 This app wraps [bluewave-labs/checkmate](https://github.com/bluewave-labs/checkmate)
-`4.1.0` (AGPL-3.0). Checkmate requires an external MongoDB — confirmed from
+`4.2.0` (AGPL-3.0). Checkmate requires an external MongoDB — confirmed from
 its own `docker/docker-compose.yaml`: there's no embedded-database mode. This
 app is wired to the [MongoDB](../mongodb/) app in this repository by
 default, matching this repository's own convention of apps depending on a

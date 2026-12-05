@@ -4,7 +4,7 @@ description: >-
   Docker/gRPC/WebSocket/game-server checks). Thin wrapper on the official
   image; wired to this repository's MongoDB app by default.
 url: https://github.com/charlestephen/hassio-apps/tree/main/checkmate
-version: "4.1.0-1"
+version: "4.2.0"
 stage: stable
 homeassistant: "2026.6.0"
 slug: checkmate
