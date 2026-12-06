@@ -1,5 +1,110 @@
 # Changelog
 
+## 0.166.0
+
+- Upgrading from upstream version 0.165.0-11 -> 0.166.0
+
+> Upstream v0.166.0: https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.166.0
+>
+> The OpenTelemetry Collector Contrib contains everything in the [opentelemetry-collector release](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.166.0), be sure to check the release notes there as well.
+>
+> ## Unmaintained Components
+>
+> These components are marked as [Unmaintained](https://github.com/open-telemetry/opentelemetry-collector/blob/main/docs/component-stability.md#unmaintained) and will eventually be removed from our community distributions. If you depend on these components we need your help to support them.
+>
+> - exporter/logicmonitorexporter
+> - exporter/logzio
+> - extension/avro_log_encoding
+> - receiver/namedpipe
+> - receiver/riakreceiver
+> - receiver/solace
+>
+> ## End User Changelog
+>
+> ### 🛑 Breaking changes 🛑
+>
+> - `cmd/opampsupervisor`: Remove the deprecated `reports_remote_config` capability option. (#49763)
+>   Supervisor configs that still set `reports_remote_config` fail to load. Use `accepts_remote_config`, which enables both the AcceptsRemoteConfig and ReportsRemoteConfig OpAMP capabilities.
+>   
+> - `exporter/azure_blob`: Change the type of the `auth.client_secret` and `auth.connection_string` options to `configopaque.String` so they are redacted when the configuration is printed. (#53192)
+> - `exporter/elasticsearch`: Default to at-least-once retries on transport errors, client timeouts, bulk HTTP 400, 401, 403, 404, 409, 429, 500, 502, 503, and 504, and document status 429, 500, 502, 503, and 504 (#52551)
+>   HTTP client timeouts are always retried. This is not configurable and cannot be reverted.
+>   `retry::retry_on_document_status` no longer follows `retry::retry_on_status`.
+>   To keep the previous default codes, set `retry::retry_on_status` and `retry::retry_on_document_status` to `[429]`.
+>   If you set `retry::retry_on_status` and did not set `retry::retry_on_document_status`, set `retry::retry_on_document_status` to that same list. For example, `retry_on_status: [429, 500]` also needs `retry_on_document_status: [429, 500]`.
+>   
+> - `exporter/prometheus`: Promote the `exporter.prometheusexporter.DisableAddMetricSuffixes` feature gate to stable. (#35459)
+>   The deprecated `add_metric_suffixes` setting is now unconditionally ignored and `translation_strategy` is always used.
+>   Remove `-exporter.prometheusexporter.DisableAddMetricSuffixes` from `--feature-gates`; disabling this gate now causes a startup error, and the gate will be removed in v0.167.0.
+>   
+> - `exporter/prometheus`: Promote the `exporter.prometheus.DisableResourceToTelemetryConversion` feature gate to beta. (#48861)
+>   The deprecated `resource_to_telemetry_conversion` configuration section is now disabled by default in favor of `resource_constant_labels`.
+>   To temporarily restore the legacy behavior, pass `--feature-gates=-exporter.prometheus.DisableResourceToTelemetryConversion`.
+>   
+> - `exporter/pulsar`: Change the type of the `auth.oauth2.private_key` option to `configopaque.String` so it is redacted when the configuration is printed. (#53260)
+> - `exporter/rabbitmq`: Change the type of the `connection.auth.plain.password` option to `configopaque.String` so it is redacted when the configuration is printed. (#53258)
+> - `exporter/sematext`: Change the type of the `metrics.app_token` and `logs.app_token` options to `configopaque.String` so they are redacted when the configuration is printed, and stop including them in validation errors. (#53321)
+> - `exporter/signalfx`: Exclude and deprecate metrics produced by the default translation rules that are not used by Splunk Observability Cloud built-in content. (#52847)
+>   The following metrics are now excluded by default: `memory.total`, `process.cpu_time_seconds`,
+>   `system.disk.operations.total`, `system.network.io.total`, `system.network.packets.total`.
+>   They can be re-enabled with `include_metrics`, which logs a deprecation warning naming the replacement.
+>   
+> - `extension/azure_auth`: Change the type of `service_principal.client_secret` to `configopaque.String` so it is redacted when the configuration is printed. (#53193)
+> - `extension/azure_encoding`: Promote the extension.azureencoding.EmitV1LogConventions and extension.azureencoding.DontEmitV0LogConventions feature gates from Beta to Stable. (#52858)
+>   The gates can no longer be disabled. The extension now always emits `exception.message`
+>   and no longer emits the deprecated `error.message` attribute.
+>   
+> - `extension/cfgarden_observer`: Change the type of the `cloud_foundry.auth` `password`, `access_token`, `refresh_token` and `client_secret` options to `configopaque.String` so they are redacted when the configuration is printed. (#53197)
+> - `extension/db_storage`: Change the type of the `datasource` option to `configopaque.String` so it is redacted when the configuration is printed. (#53200)
+> - `extension/headers_setter`: Change the type of the header `value` option to `configopaque.String` so it is redacted when the configuration is printed. (#53263)
+> - `extension/oidc`: Replace `ParseSigned` with `ParseSignedCompact` meaning JSON tokens are now rejected where they used to be accepted. (#52688)
+> - `extension/solarwindsapmsettings`: Change the type of the `key` option to `configopaque.String` so it is redacted when the configuration is printed. (#53318)
+> - `pkg/coreinternal`: Remove the stable internal.coreinternal.goldendataset.EmitV1RPCConventions and internal.coreinternal.goldendataset.DontEmitV0RPCConventions feature gates. (#52580)
+>   The gates reached their scheduled removal version (v0.166.0). goldendataset already generates
+>   `rpc.method` and `service.peer.name` unconditionally; referencing either gate now results in an error.
+>   
+> - `pkg/faro`: Promote pkg.translator.faro.EmitV1DeploymentEnvironmentConventions and pkg.translator.faro.DontEmitV0DeploymentEnvironmentConventions feature gates from Beta to Stable. (#52504)
+>   The gates can no longer be disabled. The Faro translator now always emits `deployment.environment.name`
+>   and no longer emits the deprecated `deployment.environment` attribute.
+>   
+> - `processor/resource_detection`: The `gcp` detector now emits `gcp.cloud_run.job.task_index` as an integer instead of a string. (#52807)
+> - `processor/signing`: Change the type of the inline `private_key` and `hmac_key` options and the OpenBao `token` option to `configopaque.String` so they are redacted when the configuration is printed. (#53320)
+> - `processor/verify`: Change the type of the inline `hmac_key` option to `configopaque.String` so it is redacted when the configuration is printed. (#53314)
+> - `receiver/aws_s3`: Limit decompressed objects buffered by non-streaming decoders with s3downloader.max_unmarshal_size. (#53137)
+>   The default limit is 256 MiB; increase s3downloader.max_unmarshal_size for larger objects. Streaming decoders are not subject to this limit.
+> - `receiver/azure_blob`: Change the type of the `connection_string` and `event_hub.endpoint` options to `configopaque.String` so they are redacted when the configuration is printed. (#53196)
+> - `receiver/azure_event_hub`: Change the type of the `connection` and blob checkpoint store `connection` options to `configopaque.String` so they are redacted when the configuration is printed. (#53195)
+> - `receiver/azure_monitor`: Convert Azure Monitor metric units to UCUM, for example `Bytes` to `By`. (#52325)
+> - `receiver/azure_monitor`: Change the type of the `client_secret` option to `configopaque.String` so it is redacted when the configuration is printed. (#53194)
+> - `receiver/cloudflare`: Change the type of the `logs.secret` option to `configopaque.String` so it is redacted when the configuration is printed. (#53201)
+> - `receiver/github`: Change the type of the webhook `secret` option to `configopaque.String` so it is redacted when the configuration is printed. (#53199)
+> - `receiver/gitlab`: Change the type of the webhook `secret` option to `configopaque.String` so it is redacted when the configuration is printed. (#53198)
+> - `receiver/huaweicloudcesreceiver`: Change the type of the `proxy_password` option to `configopaque.String` so it is redacted when the configuration is printed. (#53262)
+> - `receiver/kafka`: Remove the deprecated `partition_processing.max_buffered_batches` option. (#52922)
+>   Use `partition_processing.max_prefetch.batches` instead.
+> - `receiver/oracledb`: Change the type of the `datasource` and `password` options to `configopaque.String` so they are redacted when the configuration is printed. (#53261)
+> - `receiver/prometheus_remote_write`: Enforce PRW 2.0 HTTP POST method, `snappy` block-format `Content-Encoding` (`415` with `Accept-Encoding` on unsupported encodings, `400` on framed streams), RFC 9110 `Content-Type` parsing with `mode` validation, and RFC 7694 `Accept` headers on `415` responses. (#53273)
+>   `compression_algorithms` now defaults to `["snappy"]`, and the `snappy` decoder rejects framed Snappy streams (`400 Bad Request`).
+>   Configure `compression_algorithms` explicitly for non-`snappy` encodings, or enable `x-snappy-framed` for framed Snappy streams.
+>   
+> - `receiver/pulsar`: Change the type of the `auth.oauth2.private_key` option to `configopaque.String` so it is redacted when the configuration is printed. (#53259)
+> - `receiver/redfish`: Remove the `insecure` server setting, use `tls::insecure_skip_verify` instead. (#52499)
+> - `receiver/redfish`: Change the `temperature.reading` metric value type from int to double to support decimal readings. (#53087)
+> - `receiver/snmp`: Change the type of the `community` option to `configopaque.String` so it is redacted when the configuration is printed. (#53319)
+> - `receiver/sql_query`: Change the type of the `datasource` option to `configopaque.String` so it is redacted when the configuration is printed. (#53317)
+> - `receiver/sql_query`: Update the default scraping interval to 60s (from 10s) (#53345)
+>   You can set the collection interval back to 10s with:
+>   ```
+>   receivers:
+>     sql_query:
+>       collection_interval: 10s
+>   ```
+>   
+> - `receiver/sql_server`: Change the type of the `datasource` option to `configopaque.String` so it is redacted when the configuration is printed. (#53316)
+> - `receiver/ssh_check`: Change the type of the `password` option to `configopaque.String` so it is redacted when the configuration is printed. (#53315)
+> - `receiver/webhook_event`: Change the type of the `required_header.value` option to `configopaque.String` so it is redacted when the configuration is printed, and compare it in constant time. (#53313)
+> …
+
 ## 0.165.0-11
 
 - No functional change. Version bump only, to force CI to rebuild and push a

@@ -1,5 +1,105 @@
 # Changelog
 
+## 2.16.0
+
+- Upgrading from upstream version 2.15.0 -> 2.16.0
+
+> Upstream v2.16.0: https://github.com/homarr-labs/homarr/releases/tag/v2.16.0
+>
+> # Homarr v2.16.0: Custom Smart Home layouts and a Metric graph widget
+>
+> Build custom Smart Home layouts and graph integration metrics over time. Smart Home controls now show live camera streams, and the Dockhand integration adds container statistics and activity notifications.
+>
+> > [!TIP]
+> > To enable writes on an existing read-only MCP connection, remove the connection in your MCP client and add it again, then choose **Read and write** when Homarr asks for consent.
+>
+> ## Highlights
+>
+> ### Custom Smart Home layouts
+>
+> Arrange device controls, readings, graphs, and cameras on custom cards in Smart Home controls. Use the drag-and-drop editor to move and resize cards and controls, or import a saved layout.
+>
+> <img src="https://github.com/user-attachments/assets/f7e48010-674b-4fe3-821a-34db00842c17" alt="Smart Home controls arranged in a custom layout" width="600">
+>
+> ### Metric graph widget
+>
+> Graph up to four statistics or smart home sensor readings over a range from 15 minutes to 24 hours. Plot them together or on separate cards, and move across the graph to see readings at a specific time.
+>
+> <img src="https://github.com/user-attachments/assets/7b91ac1d-c916-4766-9ccd-1dca33ef6706" alt="Metric graph widget displaying integration values over time" width="600">
+>
+> ### Live cameras and TV controls
+>
+> Watch live streams from supported Home Assistant and Homey cameras on your board. Supported Home Assistant media players gain power, mute, and input controls.
+>
+> <img src="https://github.com/user-attachments/assets/391dca90-ece8-4d1c-99e2-a30847c3e984" alt="Live camera tile in Smart Home controls" width="600">
+>
+> <img src="https://github.com/user-attachments/assets/b341399b-af91-4305-a766-5ca34e3a7d43" alt="Power, mute and HDMI input controls" width="600">
+>
+> ### Dockhand integration
+>
+> Connect Dockhand 1.0.25 or later to show container and stack counts in Statistics and recent container events in Notifications. The integration guide provides two Custom Widget definitions for container controls and image updates.
+>
+> ## New integrations and widgets
+>
+> <img src="https://github.com/homarr-labs/homarr/releases/download/v2.16.0/whats-new.png" alt="New in Homarr v2.16.0: the Dockhand integration and the Metric graph widget" width="600">
+>
+> | Icon | Name | What it does |
+> | --- | --- | --- |
+> | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@master/png/dockhand.png" alt="" width="24" height="24"> | Dockhand | Shows Docker container and stack statistics, available updates, and recent container events. |
+> | <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.44.0/icons/outline/chart-line.svg" alt="" width="24" height="24"> | Metric graph | Plots up to four statistics or smart home sensor readings over time. |
+>
+> ## New
+>
+> - **Smart Home layouts:** Build custom layouts with resizable cards and controls in a drag-and-drop editor. by @spkesDE in [#7683](https://github.com/homarr-labs/homarr/pull/7683)
+> - **Metric graph:** Plot up to four integration values together or on separate cards. by @spkesDE in [#7685](https://github.com/homarr-labs/homarr/pull/7685)
+> - **Live cameras:** Stream supported Home Assistant and Homey cameras while their tiles are visible. by @spkesDE in [#7680](https://github.com/homarr-labs/homarr/pull/7680)
+> - **TV controls:** Turn supported Home Assistant media players on or off, mute them, and switch inputs. by @ajnart in [#7612](https://github.com/homarr-labs/homarr/pull/7612)
+> - **Dockhand:** Show container statistics and activity on the board, with optional Custom Widgets for container controls and image updates. by @Nerdy-Technician in [#7706](https://github.com/homarr-labs/homarr/pull/7706)
+> - **Device grouping:** Group a device’s controls and readings on one card or row in Smart Home controls. by @spkesDE in [#7678](https://github.com/homarr-labs/homarr/pull/7678)
+>
+> ## Improved
+>
+> - **App links:** Prefetched App links are visible and clickable as soon as the board first appears. by @liulei732 in [#7746](https://github.com/homarr-labs/homarr/pull/7746)
+> - **Smart Home history:** Move across history graphs to see the timestamp and values for each line. by @spkesDE in [#7679](https://github.com/homarr-labs/homarr/pull/7679)
+> - **Smart Home tiles:** Media controls adapt to narrow tiles, and the entity picker shows icons, devices, and rooms when available. by @spkesDE in [#7681](https://github.com/homarr-labs/homarr/pull/7681)
+> - **Icon search:** Icon picker searches return results faster. by @ajnart in [#7702](https://github.com/homarr-labs/homarr/pull/7702)
+> - **Board loading:** Large boards stay unresponsive for about half as long after they first appear. by @ajnart in [#7764](https://github.com/homarr-labs/homarr/pull/7764)
+>
+> ## Fixed
+>
+> - **MCP consent:** Compatible MCP clients can offer read and write access during consent. Read-only remains the default. by @ajnart in [#7759](https://github.com/homarr-labs/homarr/pull/7759)
+> - **Assistant sessions:** The Assistant refreshes a near-expiry Workshop session before sending a request to the Homarr provider. If the session has expired, it prompts you to sign in again. by @ajnart in [#7767](https://github.com/homarr-labs/homarr/pull/7767)
+> - **App deletion:** On SQLite, deleting an app linked to an integration now removes the app and keeps the integration. by @ajnart in [#7763](https://github.com/homarr-labs/homarr/pull/7763)
+> - **Speedtest Tracker:** Latest Result and Recent Results use timezone-aware timestamps when available. by @ajnart in [#7760](https://github.com/homarr-labs/homarr/pull/7760)
+> - **UniFi certificates:** The connection test identifies the endpoint with a certificate error so you can trust the correct certificate. by @ajnart in [#7761](https://github.com/homarr-labs/homarr/pull/7761)
+> - **Smart Home precision:** Number controls preserve reported decimals, such as `0.25` with a step of `1`. by @ajnart in [#7790](https://github.com/homarr-labs/homarr/pull/7790)
+> - **Editor dialogs:** Dialogs opened from the in-place widget editor, such as Add and Edit repository in the Releases widget, open centered. by @ajnart in [#7792](https://github.com/homarr-labs/homarr/pull/7792)
+>
+> <details><summary>All changes</summary>
+>
+> ### Improved
+>
+> - **Homarr provider model:** The Homarr provider now defaults to GPT-6.1 Terra with high reasoning. by @ajnart in [#7642](https://github.com/homarr-labs/homarr/pull/7642)
+>
+> ### Fixed
+>
+> - **Homarr provider:** Homarr provider requests no longer fail with "run out of shared credits" when shared OpenRouter credits are exhausted. by @ajnart in [#7765](https://github.com/homarr-labs/homarr/pull/7765)
+> - **Assistant diagnostics:** Homarr provider logs identify whether a failed request hit an account credit limit or a key limit when that information is available. by @ajnart in [#7768](https://github.com/homarr-labs/homarr/pull/7768)
+> - **Board tab focus:** Keyboard focus outlines stay visible at the edges of the tab strip. by @ajnart in [#7733](https://github.com/homarr-labs/homarr/pull/7733)
+> - **Delete confirmation:** Inline delete buttons tell you to click again to confirm. by @ajnart in [#7762](https://github.com/homarr-labs/homarr/pull/7762)
+> - **Disk health:** Health Monitoring only shows a disk health badge when the integration reports SMART status. by @ajnart in [#7732](https://github.com/homarr-labs/homarr/pull/7732)
+> - **Network and monitor labels:** System resources charts use upload and download labels, and Uptime Kuma shows the correct monitor statuses in French. by @letchepare in [#7755](https://github.com/homarr-labs/homarr/pull/7755)
+> - **Narrow resource charts:** System resources shortens chart titles to keep values visible on narrow tiles. by @letchepare in [#7772](https://github.com/homarr-labs/homarr/pull/7772)
+> - **Installed web app:** The window chrome follows the light or dark color scheme. It updates without a reload when you switch schemes. by @anbreaker in [#7705](https://github.com/homarr-labs/homarr/pull/7705)
+>
+> </details>
+>
+> ## Thanks
+>
+> Thanks to first-time contributors @liulei732 in [#7746](https://github.com/homarr-labs/homarr/pull/7746), @letchepare in [#7755](https://github.com/homarr-labs/homarr/pull/7755), and @anbreaker in [#7705](https://github.com/homarr-labs/homarr/pull/7705).
+>
+> **Full Changelog**: https://github.com/homarr-labs/homarr/compare/v2.15.0...v2.16.0
+
 ## 2.15.0
 
 - Upgrading from upstream version 2.14.0 -> 2.15.0

@@ -12,14 +12,14 @@
 #
 # ARGs used in FROM must be declared before the first FROM (BuildKit).
 ARG BUILD_FROM=debian:trixie-slim
-ARG OTELCOL_VERSION=0.165.0
+ARG OTELCOL_VERSION=0.166.0
 
 FROM docker.io/otel/opentelemetry-collector-contrib:${OTELCOL_VERSION} AS otelcol
 
 FROM ${BUILD_FROM}
 
 # Re-declare for use inside this stage.
-ARG OTELCOL_VERSION=0.165.0
+ARG OTELCOL_VERSION=0.166.0
 ENV OTELCOL_VERSION=${OTELCOL_VERSION}
 
 # netcat-openbsd: the docker-stats reachability check uses `nc`, present in

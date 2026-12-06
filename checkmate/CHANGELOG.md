@@ -1,5 +1,32 @@
 # Changelog
 
+## 4.2.1
+
+- Upgrading from upstream version 4.2.0 -> 4.2.1
+
+> Upstream v4.2.1: https://github.com/bluewave-labs/Checkmate/releases/tag/v4.2.1
+>
+> ## What's Changed
+>
+> **This release fixes infrastructure monitors that went down after upgrading to v4.2.0.** Upgrade to v4.2.1 and they come back up at the next check. You don't need to change any monitor or Capture settings.
+>
+>   ### Fixes
+>
+>   - Infrastructure monitors no longer show as down with status code 401. In v4.2.0, Checkmate did not send the Capture secret, so Capture refused every check (#4312)
+>   - Infrastructure monitors now use the proxy set on the monitor. Before, the proxy setting had no effect on them
+>
+>   ### Upgrade notes
+>
+>   - No new environment variables and no migrations
+>   - Monitors that went down on v4.2.0 recover by themselves, and their open incidents close when they do
+>   - If an infrastructure monitor has a proxy set, its checks now go through that proxy. Check that the proxy can reach the Capture agent
+>
+>   ### Maintenance
+>
+>   - The README links to the Home Assistant integration
+>
+> **Full Changelog**: https://github.com/bluewave-labs/Checkmate/compare/v4.2.0...v4.2.1
+
 ## 4.2.0
 
 - Upgrading from upstream version 4.1.0-1 -> 4.2.0

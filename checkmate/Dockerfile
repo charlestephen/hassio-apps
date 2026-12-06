@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/bluewave-labs/checkmate:4.2.0
+ARG BUILD_FROM=ghcr.io/bluewave-labs/checkmate:4.2.1
 
 # Thin Home Assistant wrapper on the official Checkmate image (Debian
 # node:24-slim, non-root "node" user). Map HA options to the environment
@@ -13,7 +13,7 @@ FROM ${BUILD_FROM}
 # hadolint ignore=DL3002
 USER root
 
-ARG CHECKMATE_VERSION=4.2.0
+ARG CHECKMATE_VERSION=4.2.1
 ENV CHECKMATE_VERSION=${CHECKMATE_VERSION}
 
 # jq parses options; openssl (already in the image) generates
