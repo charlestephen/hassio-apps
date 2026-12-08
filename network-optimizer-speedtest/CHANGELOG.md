@@ -1,5 +1,110 @@
 # Changelog
 
+## 2.12.0
+
+- Upgrading from upstream version 2.11.7 -> 2.12.0
+
+> Upstream v2.12.0: https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.0
+>
+> > **On-Site Agent update (optional):** upgrade so LAN Health can read drops and errors on your Gateway's own LAN ports, which UniFi Network doesn't keep (see **Monitoring - LAN Health** below). It also carries every Agent fix and improvement since v2.11.0. Open **Settings - Multi-Site / Agents**, expand your Site, press **Upgrade**, and run the command for your install (on an On-Gateway Agent, **Run It for Me** runs it for you). If you updated on v2.12.0-preview18, you're set.
+>
+> UniFi Network counts port anomalies, but it misses short drops (an AP uplink down for three seconds, a few times a day) and never ties what it counts to anything else. LAN Health scores every wired and mesh link between your UniFi Devices, and every wired port. It lines up both ends and every source to show when the trouble started and which end it's on. It also knows what else happened on the Site, so a reboot, a Firmware Rollout step, a Change Control Change, or a PC asleep on its port is explained instead of scored.
+>
+> The 3D LAN Flow Map now looks like your actual building: the doors, windows, stairs, and cabinets you drew on the Signal Map, with cables along the walls and underground to other buildings. The walls between you and a room cut away as you turn, and the Signal Map's Wi-Fi coverage paints across every floor.
+>
+> Restart a Device from its Dashboard card: now, at a time you choose, or at the quietest hour of the next day. Power-cycle a hung one from its Switch port instead. Restarts wait out firmware upgrades and Firmware Rollouts, and a planned one raises no offline Alerts.
+>
+> ## What you missed on v2.11.1+
+>
+> - **Live Traffic** - every flow through your Gateway as it happens, with its app, destination, DNS lookup, and the Firewall Policy that let it through (live flows need the On-Gateway Agent).
+> - **Path Map** - each Target's route drawn hop by hop on one live map, with every route change listed.
+> - **Tailscale** - Client Performance, Live Traffic, and speed test results name tailnet devices and say whether they connect Direct or Relayed.
+> - **Client Performance and the Signal Map** - a **WAN Test** from your own device, a **Connection History** timeline, and your UniFi InnerSpace scans and floor plans on the Signal Map.
+> - **Easier on the eyes, and smoother** - a refreshed look across the app, UniFi Network's icon on every Client and Device, and a much smoother Live View, most of all on phones.
+>
+> See the [v2.11.7](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.11.7), [v2.11.6](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.11.6), [v2.11.5](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.11.5), [v2.11.4](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.11.4), [v2.11.3](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.11.3), [v2.11.2](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.11.2), and [v2.11.1](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.11.1) release notes for the full detail.
+>
+> ## Monitoring
+>
+> ### LAN Health
+>
+> - **LAN Health** - a new tab that scores every link between your UniFi Devices (wired uplinks and mesh backhauls) and every wired access port, and says what it saw, on which link, and since when. **Explained** lists what looked wrong but has a cause, like a reboot, a Firmware Rollout step, or a Change Control Change. Site Admins can mute or exclude ports where churn is by design, like hotel rooms or a lab bench.
+> - **What it catches** - short drops UniFi Network doesn't count, errors on one end only, speed downshifts and duplex mismatches, loops and broadcast storms, a Client hopping between Switch ports, weak SFP optics, PoE power loss, and a flaky mesh backhaul. It also checks STP, VLANs, Jumbo Frames, Flow Control, LACP, and multicast.
+> - **View Link** - each link's page lines up both ends and every source side by side, with the speed tests that crossed it (or a link to run one that would). **Next Steps** range from a port swap test that tells a bad port from a bad Device to whether the drops stopped after a Change.
+> - **Across Network Optimizer** - Site Health's LAN factor now comes from LAN Health, so expect it to move on a Site with a flapping link. Live View gets a **LAN Health** tile and score badges on the maps, Firmware Rollout holds a start while a fabric link is far below its normal, and five new link Alerts cover flapping, downshifts, errors, loops, and unusual utilization.
+> - **What it needs** - the AP Agent's part needs AP Telemetry on, and the Gateway's own LAN ports need the updated On-Gateway Agent. On first start LAN Health builds 14 days of history from what Network Optimizer already recorded, so expect InfluxDB to be busier while it does.
+>
+> ### 3D LAN Flow Map
+>
+> - **The 3D map moves like a map** - drag to slide across your Site, pinch to zoom toward your fingers, scroll to move forward and back, and turn and tilt with two fingers or a right-drag. **If you'd rather drag to rotate as before, pick Orbit under Mode in the map's Controls panel** (Overlays on a phone).
+> - **Wired links run like real cabling** - with floor plans on the Signal Map, each cable runs from its Device along the wall, under the floor or across the ceiling to the Device it serves, and a cable to another building goes underground. A cable's thickness follows its speed, and Wi-Fi, mesh, cellular, fixed wireless, and satellite links draw lighter and see-through.
+> - **A building you can see into** - the walls between you and a room cut away as you turn the map (the roof too, from above), and Devices and cables cast soft shadows in lit rooms. Doors, windows, half walls, stairs, cabinets, decks, carports or sunrooms, and crawl spaces drawn on the Signal Map show as the real thing, and its heatmap counts a half wall, a door, or a window only where the signal passes through it.
+> - **Wi-Fi heatmap in 3D** - turn on **Wi-Fi heatmap** in **Overlays** to paint the Signal Map's coverage on your walls, floors, ceilings, and the ground, with each Wi-Fi Client glowing in the color of its own signal. A Wi-Fi Client you haven't placed sits as far from its Access Point as its signal puts it.
+> - **Fix: a server showed only its WAN traffic after Hide Group** - on a port a server shares with its VMs, the server's link now shows the port's real traffic, LAN included.
+>
+> ### Live View
+>
+> - **Port Statistics** - a **PoE** column with each port's draw. **Client** names a port's Client even after UniFi Network stops listing it (a TV in standby, a PC asleep), and a port several Clients share shows how many.
+> - **Scroll past the map on a phone** - one finger scrolls the page past the 2D and 3D maps instead of getting caught by them; tap, swipe sideways, or rest a finger on a map to move it.
+>
+> ### ISP Health
+>
+> - **A modem restart isn't your carrier's outage** - an outage while your UniFi cellular modem upgrades its firmware, restarts, loses power, or crashes no longer costs its WAN ISP Health points, and its row says why (with the modem added under **Settings - Monitoring**). No **WAN Outage** or **WAN Partial Outage** Alert opens on that WAN while a Firmware Rollout or Device Restart has the modem down.
+> - **An LTE/5G switch isn't a route change** - the step in round trip when a WAN's cellular modem moves between LTE and 5G now reads **LTE → 5G** or **5G → LTE** instead of **Path shift**, which sent you looking for a route change that never happened. This needs the modem added under **Settings - Monitoring**.
+> - **Fix: the wrong ISP on a WAN behind CGNAT** (thanks @micallan17 for the report) - when an ISP announces none of its own first-mile routers, the ISP Health targets, the WAN globe, and Path Map named its transit provider instead. It now names the ISP UniFi Network reports for that WAN.
+> ### Upstream Path Discovery
+>
+> - **A Target that leaves your path is paused, with the reason** - when a transit router's route moves onto a longer path, **Upstream Path Discovery** pauses that Target once several runs agree, and resumes it when the route comes back. It never touches a Target you added by hand. **Latency Targets** shows who paused a Target, when, and why.
+> - **Fix: Upstream Path Discovery overrode pauses** - an automatic run turned a fallback Target you had paused back on, or (on a Multi-WAN Site) paused one on a non-primary WAN that nothing ever resumed. Automatic runs now resume only their own pauses and leave yours alone.
+>
+> ### Device Stats
+>
+> - **Access Point temperatures** - with AP Telemetry on, Access Points now report their CPU and each Radio's temperature (UniFi Network shows none for an Access Point), with their own high-temperature Alert threshold. Select only Access Points (or a Gateway with built-in Wi-Fi) to see the **Radio Temperatures** chart under **Temperature**.
+> - **Wi-Fi: Radio Thermal Throttling** - a new Alert, on by default, for a Radio that starts throttling its transmissions to cool down. Each episode is also marked on the Device Stats charts.
+> - **Search and type tabs** - find a Device on Device Stats by name, type, IP, model, firmware, or MAC, or narrow the charts to one type, as on the Dashboard's **Device Status** card.
+>
+> ### SFP Stats
+>
+> - **Fix: SFP Alerts from a module you don't monitor** - **SFP: Temperature High** Alerts came from modules you never pressed **Monitor** on in SFP Stats' **Optical (SFP / ONT)** card, like a 10GBASE-T copper module that runs hot by design. Now only monitored modules raise them. **To keep temperature Alerts on a standard module, press Monitor on it** (PON and AE modules are monitored already).
+>
+> ### Cable Modem Stats
+>
+> - **Fix: UniFi Cable Internet event log Alerts never fired** (#1457, #1458, thanks @owine for the reports and payloads) - on UCI firmware 1.5.3, no DOCSIS event log entry on **Cable Modem Stats** had a time, so **Cable Modem: T3 Timeout**, **T4 Timeout**, and **Ranging Failure** never fired. Its channels also sat off the **Channel Spectrum**'s frequency axis, and unused channel slots showed as rows. The downstream SNR average no longer counts the OFDM channel's unreported SNR as 0 dB.
+>
+> ## Device Restart
+>
+> - **Restart a Device** (Site Admin) - from the button on each card: now, at a time you choose, or at the quietest hour of the next day. A Device powered from a Switch or Gateway port can be power-cycled instead, which is also the last attempt for a hung one.
+> - **Restarts that don't collide** - several close together run once each, top of the network first, and a restart waits out firmware upgrades, a Firmware Rollout, and a Change Control Plan being applied. A planned restart raises no offline or unexpected-reboot Alerts, and **Device: Restart Failed** alerts when one doesn't complete.
+>
+> ## Site Health
+>
+> - **The top issue explains the score beside it** - when a Site's current hour falls well below its day, the **Sites** panel names what is costing points right now, instead of a small issue that ran all day.
+> - **Latency costs points only once you'd feel it** - a rise of a few milliseconds over a fiber WAN's normal no longer costs points, and the allowance widens for Starlink and cellular. Recent scores recompute after the upgrade, so dips from those small rises go away.
+>
+> ## Client Performance
+>
+> - **Links open the Client, not its old IP** - a Client linked from anywhere in the app opens by its MAC, so one that's asleep or long gone opens as itself.
+> - **Live ping on Network Path** - the **Connection** tab shows the Client's RTT live next to the path's max speed.
+> - **Teleport Clients by name** - speed test results from a Teleport Client show the name UniFi Network gives it (or its IP), and a Tailscale, Teleport, or VPN Client's **Speed** tab now lists its **Client WAN Test** results too.
+> - **Fix: no Throughput card for an offline Client** - the **Speed** tab showed the card, and its history, only while the Client was online.
+>
+> ## Dashboard
+>
+> ### Device Status
+>
+> - **Search** and **Needs Attention** - find a Device by name, type, IP, model, firmware, or MAC, or narrow the card to the Devices that are offline, failed a restart, or rebooted unexpectedly.
+>
+> ### Cellular Stats (5G / LTE)
+>
+> - **Data Usage** - the card shows how much of your cap is used, the days remaining, and the billing cycle beside the signal readings. Turn on **Track data usage** (Alerts & Schedule - **Data Usage**) for the WAN a UniFi cellular modem carries. A third-party modem's card doesn't get it: UniFi Network doesn't say which WAN it's on.
+>
+> ## Change Control
+>
+> - **UniFi Network 11.1** - objects a Site Manager Fabric pushes carry a **Fabrics** badge, and a Plan never edits a locked one or deletes one Site Manager would put back. Port Automations are recorded, and a change to a WAN's Passthrough VLANs counts as a possible lockout.
+> - **Created and removed objects show what they are** - on **Compare** and **Drift from Baseline**, a new or deleted Firewall Policy now lists its action, source, and destination (a Network its VLAN, subnet, and DHCP range) instead of just "New object".
+> - **Fix: Compare's YAML view redrew a large section whole** - on a Site with more than a few dozen Firewall Policies, one new Policy showed every Policy as removed and re-added. It now shows only the lines that changed.
+> …
+
 ## 2.11.7
 
 - Upgrading from upstream version 2.11.6-oomtest1 -> 2.11.7
