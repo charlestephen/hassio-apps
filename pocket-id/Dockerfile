@@ -15,7 +15,7 @@ USER root
 RUN apk upgrade --no-cache \
     && apk add --no-cache jq openssl postgresql18-client
 
-ARG POCKET_ID_VERSION=2.19.3
+ARG POCKET_ID_VERSION=3.0.0
 ENV POCKET_ID_VERSION=${POCKET_ID_VERSION}
 
 COPY rootfs/ /

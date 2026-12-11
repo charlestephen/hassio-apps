@@ -1,5 +1,100 @@
 # Changelog
 
+## 2.12.1
+
+- Upgrading from upstream version 2.12.0 -> 2.12.1
+
+> Upstream v2.12.1: https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.1
+>
+> > **On-Site Agent update (optional; the v2.12.0 Agent, unchanged in v2.12.1):** if you skipped v2.12.0, its Agent lets LAN Health read drops and errors on your Gateway's own LAN ports, which UniFi Network doesn't keep. It also carries every Agent fix and improvement since v2.11.0. Open **Settings - Multi-Site / Agents**, expand your Site, press **Upgrade**, and run the command for your install (on an On-Gateway Agent, **Run It for Me** runs it for you). If you updated on v2.12.0 or v2.12.0-preview18, you're set.
+>
+> More cable modems that Cable Modem Stats can read and fewer false Uncorrectable Errors Alerts, the SGMII+ v5 module on both SFP+ ports, Adaptive SQM speed tests you can turn off, fixes to LAN Health speed test grading and Path Map, and .NET security updates.
+>
+> See [v2.12.0 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.0) for what's new in v2.12.0+.
+>
+> ## Monitoring
+>
+> ### Cable Modem Stats
+>
+> - **New modems** - the Motorola MB7621, ARRIS SB8200v3, Hitron CODA56, Netgear CM2000 and CM2500 (HTTPS only, on port 443), and Technicolor CGA437AORB (Orange Belgium Livebox Cable) (#1467, thanks @sergiopadure for the traces). SB8200 firmware that couldn't connect (AB01.01, early AB01.02, the PHP build, and firmware with no sign-in) connects now too. **If you added an MB7621 as Motorola (HNAP), press Edit on it in Settings - Monitoring - Cable Modem Monitoring and set its Provider to Motorola MB7621 (HTTP).**
+> - **DOCSIS event log on the ARRIS S33 and Sagemcom F3896LG** - their T3 and T4 timeouts and ranging failures now mark **Cable Modem Signal History** and raise the **Cable Modem: T3 Timeout**, **T4 Timeout**, and **Ranging Failure** Alerts.
+> - **Fix: repeated Cable Modem: Uncorrectable Errors Alerts on a modem that drops channels** (#1470, thanks @owine for the report and the data) - each time a downstream channel dropped out and came back, its whole error count counted again, in the Alerts, the card's totals, the **FEC Errors (per interval)** chart, and the ISP Health score. Counts already recorded aren't corrected.
+> - **OFDM and OFDMA judged apart from SC-QAM** - an OFDM channel corrects billions of codewords, which hid SC-QAM damage, so ISP Health and **Cable Modem: Uncorrectable Errors** now judge each on its own thresholds, and ARRIS SB8200, Xfinity, and Sagemcom modems should raise fewer of these Alerts (thanks @Optic00). Upstream power leaves out OFDMA while an SC-QAM upstream is locked, since each vendor reports OFDMA power on its own basis. Expect two one-time changes at the upgrade: much larger Correctables on Netgear and UniFi Cable Internet (which now count OFDM codewords like every other modem), and a step in the **Upstream Power** chart on a modem with a locked OFDMA upstream.
+> - **Fix: wrong or missing channel readings on several modems** - ARRIS SB8200 (HTTP) upstreams and Vodafone Station (TG3442DE) OFDMA upstreams read not locked; SB6183 channel IDs and frequencies were wrong; Netgear CM1100, CM1200, CM2050V, and CM3000 showed no OFDM or OFDMA channels; and the Netgear CM1100, some ARRIS SB6141 firmware, and the Technicolor CGA437A-TCH4, CGA4233, and CGA4236 read 0 codewords. Several were checked against modem captures published by [solentlabs/cable_modem_monitor](https://github.com/solentlabs/cable_modem_monitor).
+> - Also fixed: a Netgear modem that refused its password showing no channels instead of the sign-in error; and the Motorola MB8611 named "Motorola (Prod_19.2_d31)".
+>
+> ### LAN Health
+>
+> - **Speed Tests shows the link's newest test** - when no speed test crossed a link in the time range, the link page's **Speed Tests** card now shows the newest one from the last 30 days, with its **Of Normal** and **Verdict**.
+> - **Fix: a speed test with a slow upload read 100% Normal** - **Of Normal** took the better of download and upload. A test now reads as its worse direction, on the link page and in the **Slow Speed Tests** Finding.
+> - **Fix: speed tests marked "During an incident" with nothing wrong while they ran** - one error or discard count anywhere in the hour marked every test that crossed the link, even one at 100% of normal, and kept them out of the **Slow Speed Tests** Finding. A test is now marked only by a link event while it ran, and its **Verdict** names the event ("During a drop", "During an error burst").
+> - **Fix: MLO Imbalance on a healthy MLO mesh backhaul** - it read the normal signal gap between 5 GHz and 6 GHz as a fault. Two Findings replace it: **MLO Link Rate Drop** (one link's rate drops well below usual) and **MLO Signal Mismatch** (a 5 GHz / 6 GHz signal split that points at an antenna off aim).
+> - Also fixed: a port speed change made in UniFi Network taking up to about 3 minutes to show on the link page.
+>
+> ### Path Map
+>
+> - **Fix: Path Map stuck on "Tracing routes"** - an ISP or Transit Target on another Target's route, but not drawn on it, kept the map waiting for a trace that never came. A WAN with a data cap did the same once a Target's one trace found no route.
+> - **Fix: Path Map routes over a WAN behind CGNAT didn't start at your Site** (Multi-WAN Sites) - a cellular or Starlink WAN's routes began at their first placed hop. They now start where the Site's public WAN is, as a traceroute's Route Map in **Network Tools** does.
+>
+> ### Live View
+>
+> - **Fix: live charts drawing a few points stretched across the chart after the computer slept or the browser tab sat in the background** - the WAN chart on the Dashboard and Live View, and the **Live Throughput** chart in Client Performance, now show a spinner until the last 5 minutes are back.
+>
+> ### Live Traffic
+>
+> - **Big transfers stay in Ended for an hour** - on a busy network, the many small flows that end every minute could push a finished download or speed test out of **Ended** long before its ten minutes were up. A flow that moved 10 MB or more now stays an hour, and **Where It's Going** draws the ended flows by data instead of reading "Nothing is moving right now". Live Traffic still captures only while someone has the page open.
+> - **Fix: an "abed" row in Live Traffic** (Sites with an On-Gateway Agent) - it held the WAN traffic no Client could be tied to, which the card is meant to leave out.
+> - **Fix: empty Where It's Going, Live DNS, and Custom Apps cards on macOS native installs** - the live Live Traffic pieces in Client Performance were missing too. Re-run the install command below to pick it up.
+>
+> ### InfluxDB
+>
+> - **Fix: secondary Sites using the wrong InfluxDB buckets when the main Site uses custom bucket names** (Multi-Site) - they read and wrote the default `network_monitoring` buckets, so they either dropped their points or shared one bucket with every other secondary Site. Each Site uses its own buckets after the upgrade, and data already in `network_monitoring` stays there.
+>
+> ## Performance Tweaks
+>
+> - **SGMII+ v5 on both SFP+ ports** (#1464, thanks @Optic00 for the v5 module) - **SFP+ 2.5 G SGMII+ Patch (Port 6)** and **(Port 7)** can now run at the same time, and **Update** upgrades a deployed patch in place instead of refusing with "SFP module is already loaded". On a PPPoE WAN, expect the connection to redial while the port switches. If you run into any problems with it, please open a [GitHub issue](https://github.com/Ozark-Connect/NetworkOptimizer/issues/new).
+> - **Fix: on a PPPoE WAN, removing an SGMII+ patch left the WAN down about 40 s before failover** (#1474, thanks @Optic00) - **Remove** now ends the PPPoE session before it unloads the module, so a second WAN should take over within seconds.
+> - Also fixed: a port still at stock 1 Gbps showing a healthy **Clock Rate**; and an empty SFP+ cage reading 10 Gbps.
+>
+> ## Adaptive SQM
+>
+> - **Turn off the scheduled speed tests** - **Morning Speedtest** and **Evening Speedtest** each have a checkbox, and with both off Adaptive SQM calibrates only at deploy and at Gateway boot. On a WAN with a data cap set in **Alerts & Schedule - Data Usage**, the evening test is off by default, since every test counts against the cap. **If a WAN has a data cap, redeploy Adaptive SQM to drop its evening test.**
+>
+> ## Firmware Rollout
+>
+> - **Fix: "Internet down" and "is back" Alerts for a UniFi cellular modem's WAN while a Switch in front of it upgraded** - the modem's own offline Alert stayed quiet, but its WAN's pair went out. That WAN now stays quiet while any Switch between the modem and your Gateway upgrades, as it does when the modem itself upgrades.
+>
+> ## Fixes
+>
+> - **.NET security updates** - the Docker image and the Windows installer move to .NET 10.0.16, which fixes three denial-of-service vulnerabilities Microsoft published on December 9 (in JSON validation, ASP.NET Core, and ASP.NET Core Identity).
+>
+> ## Installation
+>
+> **Windows**: Download the MSI installer below
+>
+> **Docker (Upgrade)**:
+> ```bash
+> docker compose pull && docker compose up -d
+> ```
+>
+> **macOS** (native, recommended for accurate speed tests vs Docker Desktop):
+> ```bash
+> git clone https://github.com/Ozark-Connect/NetworkOptimizer.git && cd NetworkOptimizer && ./scripts/install-macos-native.sh
+> # or if you already have it cloned
+> cd NetworkOptimizer && git pull && ./scripts/install-macos-native.sh
+> ```
+>
+> **Proxmox**:
+> ```bash
+> bash -c "$(curl -fsSL https://raw.githubusercontent.com/Ozark-Connect/NetworkOptimizer/main/scripts/proxmox/install.sh)"
+> # or if you just need to update
+> pct exec <CT_ID> -- bash -c 'cd /opt/network-optimizer && docker compose pull && docker compose up -d && docker image prune -f'
+> ```
+>
+> For other platforms (Synology, QNAP, Unraid, native Linux) or new installations, see the [Deployment Guide](https://github.com/Ozark-Connect/NetworkOptimizer/blob/main/docker/DEPLOYMENT.md).
+>
+> Need a hand with an install or upgrade, or something not working right? Ask on the [Network Optimizer Discord](https://discord.gg/pHrmzbBCY3). Confirmed bugs and feature requests go to [GitHub Issues](https://github.com/Ozark-Connect/NetworkOptimizer/issues).
+
 ## 2.12.0
 
 - Upgrading from upstream version 2.11.7 -> 2.12.0

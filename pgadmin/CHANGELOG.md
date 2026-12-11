@@ -1,5 +1,9 @@
 # Changelog
 
+## 9.20
+
+- Upgrading from upstream version 9.19-6 -> 9.20
+
 ## 9.19-6
 
 - New **Register PgBouncer** option adds the PgBouncer app as a second server entry, using the same login.
