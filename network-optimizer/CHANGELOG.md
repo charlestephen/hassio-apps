@@ -1,5 +1,110 @@
 # Changelog
 
+## 2.12.2
+
+- Upgrading from upstream version 2.12.1 -> 2.12.2
+
+> Upstream v2.12.2: https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.2
+>
+> > **On-Site Agent update (optional; the v2.12.0 Agent, unchanged in v2.12.1 and v2.12.2):** if you skipped v2.12.0, its Agent lets LAN Health read drops and errors on your Gateway's own LAN ports, which UniFi Network doesn't keep. It also carries every Agent fix and improvement since v2.11.0. Open **Settings - Multi-Site / Agents**, expand your Site, press **Upgrade**, and run the command for your install (on an On-Gateway Agent, **Run It for Me** runs it for you). If you updated on v2.12.0 or v2.12.0-preview18, you're set.
+>
+> Performance Tweaks unlocked on UniFi OS 6.1.11 EA for the UCG line, PostgreSQL on SSD keeps the eMMC copy current for firmware upgrades, and a new AP Rate Drop Finding spots an Access Point that's slower than your others at the same signal. Plus Threat Intelligence loads much faster on a busy Site (and no longer calls a busy UniFi Console unresponsive), and fixes to Firmware Rollout and cable modem alerts.
+>
+> See [v2.12.1 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.1) and [v2.12.0 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.0) for what's new in v2.12.0+.
+>
+> ## Performance Tweaks
+>
+> - **UniFi OS 6.1.11 EA on the UCG line** - supported, verified against the UCG-Fiber and UCG-Max 6.1.11 firmware images and live-verified on a UCG-Fiber.
+> - **PostgreSQL on SSD keeps the eMMC copy current** - it copies the database back at each clean shutdown, so a firmware that upgrades PostgreSQL at boot starts from current data. **If PostgreSQL on SSD is already Active on your Gateway, press Update on its card** (its new **Shutdown Sync** row shows a warning until you do).
+> - **_Coming Soon_** - **SFP+ 2.5 G SGMII+ Patch** on the UDR7, for 2.5 Gbps through its SFP+ port ([unifi-perf-tweaks#22](https://github.com/Ozark-Connect/unifi-perf-tweaks/pull/22), thanks @MeGunes, building on [#1](https://github.com/Ozark-Connect/unifi-perf-tweaks/pull/1) by @Ninjalama1337).
+>
+> ## Wi-Fi Optimizer - Overview
+>
+> - **AP Rate Drop** - a new Finding in **Health Issues** for an Access Point whose Clients get well under the rate your other Access Points give at the same signal. It names any firmware upgrade, channel, or width change that came before the drop.
+> - **LAN Health's mesh Findings, here too** - Mesh Rate Drop, Weak Mesh Signal, and the other mesh Findings now show in **Health Issues** as well.
+>
+> ## Monitoring
+>
+> ### LAN Health
+>
+> - **Fix: a UniFi Console outage put a Console Reachability Finding on every Access Point** - when the Console goes down outside a Firmware Rollout (maintenance, a Network app restart), LAN Health now shows one **Console Reachability** Finding on the UniFi Console, with the hours it covers.
+> - **Next Steps names the upgrade a link's trouble started after** - when a link starts dropping, erroring, or losing rate soon after a Firmware Rollout upgrade of either end, its **Next Steps** names that upgrade.
+> - **Mesh Rate Drop and MLO Link Rate Drop catch a link slowed in one direction** - and, like AP Rate Drop, they name any firmware upgrade, channel, or width change that came before it.
+> - **Fix: Link Speed Keeps Dropping flagged a speed you set on purpose** - a port set to a lower speed by hand or by its Port Profile no longer counts as a drop. A fall below that speed still does.
+> - Findings with several details read as a short list now.
+>
+> ### Cable Modem Stats
+>
+> - **Fix: false Channel Loss alerts on a UniFi Cable Internet** (#1480, thanks @owine) - it blanks locked channels for a moment many times a day, and each blank raised an alert.
+> - **Downstream power alert range per Site** (#1480) - set it on the new **Cable Modem Alert Thresholds** card at the bottom of **CM Stats** (some ISPs run downstream power hotter on purpose). The default widens to -8 to 8 dBmV.
+>
+> ### ONT Stats
+>
+> - **Fix: gaps in the Upstream Grants chart** - one showed each time an ONT's counter rolled over.
+>
+> ## Site Health
+>
+> - **Fix: moderate packet loss under load scored like an outage** - a few percent of loss on a saturated Internet connection now costs Site Health in proportion.
+>
+> ## Threat Intelligence
+>
+> - **Much faster on a busy Site** - on a Site with a lot of stored events (one blocked Device retrying all day gets you there), the 30-day and 90-day Overview and IP drill-downs load several times faster, and a busy address's drill-down covers far more of its history. On a busy Site, the first start after the upgrade compacts the stored events once, so you'll notice higher CPU and disk usage for a few minutes (longer on low-powered hardware).
+> - **Fix: "Console isn't responding" on a busy UniFi Console** - a couple of slow reads could raise it, and the threats in a failed read were missed.
+> - **Fix: Threat Intelligence read the UniFi Console every minute** (installs that never saved **Background Collection Interval**) - **Settings - Security & Alerts** showed "Every 5 minutes", and now that's what it does. Web Application Firewall blocks still act within a minute.
+>
+> ### Blocking
+>
+> - **Public block lists update UniFi Network every 2 hours without an On-Gateway Agent** - each update reprovisions the Gateway, so the default moves from every 15 minutes (**Update UniFi Network every** in **Settings - Security & Alerts** sets it per Site). Your own changes and detected attackers still go out as before.
+>
+> ## Firmware Rollout
+>
+> ### Deploy Known Firmware
+>
+> - **Fix: picking one Device planned its whole firmware family** - a build shared by several models (the U7 Pro and U7 Pro Outdoor, for example) took in every Device of each, so the extras had to be excluded by hand. Now a picked **Device** gets that build alone, and a picked **Model** gets it on that model only. A picked Device also overrides its own exclusion, so you can roll back an Access Point you've excluded from Autopilot.
+>
+> ### Rollout Report
+>
+> - **Fix: a Device that upgraded fine could read Failed** - a busy Client right after the upgrade (a Wi-Fi speed test, for example) could fail the post-upgrade CPU check and stop the rest of that model's rollout. The check now allows for that load, and a Device on its new firmware that still fails the check reads **Flagged** instead (its model's rollout still stops).
+>
+> ## Alerts & Schedule - Rules
+>
+> - **Filter Alert Rules** - search by name or event pattern, narrow to a category, or show only the disabled rules.
+>
+> ## Multi-Site
+>
+> - **Agent install and upgrade commands wrap instead of scrolling sideways** (#1462, thanks @Optic00).
+>
+> ## Proxmox
+>
+> - **Any DNS provider for HTTPS via Traefik** - the installer asks for your DNS provider (Cloudflare stays the default) instead of only a Cloudflare token.
+> - **Optional Web Application Firewall** - a new installer prompt (default No) puts it in front of Network Optimizer in detect mode.
+> - **Fix: the installer accepted an admin password the app refuses** (#1483, thanks @nahall) - so no admin account was created. It asks again now, and a password with `#` or `$` reaches the container as typed.
+> - Also fixed, on new installs: trusted proxy settings in `.env` doing nothing (with Traefik, the Audit Log showed the proxy's address for everyone); and a configuration import failing to copy its SSH keys.
+> - **If you installed with the installer's Traefik option, add `- TRUSTED_PROXIES=127.0.0.1,::1` under `environment:` for `network-optimizer` in `/opt/network-optimizer/docker-compose.yml`, then run `docker compose up -d` there.** Until you do, the Audit Log shows the proxy's address for everyone, and login rate limiting counts every user as one.
+>
+> ## UniFi Console Connection
+>
+> - **Fix: a UniFi Console restarting for an upgrade could lock out Network Optimizer** (password connections) - repeated sign-in attempts hit the Console's login limit. Network Optimizer now waits out the restart and signs in once when the Console is back.
+>
+> ## Fixes
+>
+> - **Fix: `reset-password.sh` did nothing while `APP_PASSWORD` was set** (#1483, thanks @nahall) - it now says where `APP_PASSWORD` is set, and the log says how to fix one the app refuses.
+>
+> ## Documentation
+>
+> - **On-Site Agent install failing with a 403** - the [On-Site Agent README](https://github.com/Ozark-Connect/NetworkOptimizer/blob/main/src/NetworkOptimizer.Agent/README.md) troubleshooting table now covers it: an IP allow list in front of Network Optimizer refusing the Site, and how to let it in.
+> - **Behind Cloudflare** - the [Deployment Guide](https://github.com/Ozark-Connect/NetworkOptimizer/blob/main/docker/DEPLOYMENT.md) covers the trusted-proxy settings for Cloudflare's extra hop, and notes that an allow list must include every Site running an On-Site Agent.
+>
+> ## Installation
+>
+> **Windows**: Download the MSI installer below
+>
+> **Docker (Upgrade)**:
+> ```bash
+> docker compose pull && docker compose up -d
+> ```
+> …
+
 ## 2.12.1
 
 - Upgrading from upstream version 2.12.0 -> 2.12.1

@@ -1,5 +1,110 @@
 # Changelog
 
+## 0.167.0
+
+- Upgrading from upstream version 0.166.0 -> 0.167.0
+
+> Upstream v0.167.0: https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.167.0
+>
+> The OpenTelemetry Collector Contrib contains everything in the [opentelemetry-collector release](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.167.0), be sure to check the release notes there as well.
+>
+> ## Unmaintained Components
+>
+> These components are marked as [Unmaintained](https://github.com/open-telemetry/opentelemetry-collector/blob/main/docs/component-stability.md#unmaintained) and will eventually be removed from our community distributions. If you depend on these components we need your help to support them.
+>
+> - exporter/logicmonitorexporter
+> - exporter/logzio
+> - extension/avro_log_encoding
+> - receiver/namedpipe
+> - receiver/riakreceiver
+> - receiver/solace
+>
+> ## End User Changelog
+>
+> ### 🛑 Breaking changes 🛑
+>
+> - `connector/routing`: Remove the stable connector.routing.defaultErrorModeIgnore feature gate. (#52859)
+>   The gate reached its scheduled removal version (v0.166.0). The default `error_mode` remains `ignore`;
+>   referencing the gate now results in an error.
+>   
+> - `exporter/alertmanager`: Enable exporter-level batching by default (#53588)
+> - `exporter/awskinesis`: Removing non standard field values for compression types. (#53390)
+>   - "flate" is replaced by "deflate"
+>   - "noop" is replaced either "", "none"
+>   
+> - `exporter/awskinesis`: Enable exporter-level batching by default (#53588)
+> - `exporter/azure_monitor`: Enable exporter-level batching by default (#53588)
+> - `exporter/clickhouse`: Enable exporter-level batching by default (#53588)
+> - `exporter/clickhouse`: Upgrade trace table with better compression, text indices (#50878)
+> - `exporter/datadog`: Enable exporter-level batching by default (#53588)
+> - `exporter/dataset`: Enable exporter-level batching by default (#53588)
+> - `exporter/doris`: Enable exporter-level batching by default (#53588)
+> - `exporter/googlemanagedprometheus`: Enable exporter-level batching by default (#53588)
+> - `exporter/influxdb`: Enable exporter-level batching by default (#53588)
+> - `exporter/opensearch`: Enable exporter-level batching by default (#53588)
+> - `exporter/prometheus`: Promote the `pkg.prometheus.KeepIdentifyingResourceAttributes` feature gate to beta. (#48890)
+>   `service.name`, `service.namespace`, and `service.instance.id` are now preserved as labels on `target_info` by default in addition to `job` and `instance`.
+>   To temporarily restore the legacy behavior of stripping these attributes from `target_info`, pass `--feature-gates=-pkg.prometheus.KeepIdentifyingResourceAttributes`.
+>   
+> - `exporter/prometheus`: Remove the deprecated `add_metric_suffixes` (`Config.AddMetricSuffixes`) configuration option and the stable `exporter.prometheusexporter.DisableAddMetricSuffixes` feature gate. (#53366)
+>   Use `translation_strategy` instead of `add_metric_suffixes` (for example, `translation_strategy: UnderscoreEscapingWithoutSuffixes` replaces `add_metric_suffixes: false`), and remove `exporter.prometheusexporter.DisableAddMetricSuffixes` from `--feature-gates`.
+>   
+> - `exporter/prometheus_remote_write`: Promote the `pkg.prometheus.KeepIdentifyingResourceAttributes` feature gate to beta. (#48890)
+>   `service.name`, `service.namespace`, and `service.instance.id` are now preserved as labels on `target_info` by default in addition to `job` and `instance` (and `target_info` is emitted even when a resource only contains identifying attributes).
+>   To temporarily restore the legacy behavior of stripping these attributes from `target_info`, pass `--feature-gates=-pkg.prometheus.KeepIdentifyingResourceAttributes`.
+>   
+> - `exporter/sematext`: Enable exporter-level batching by default (#53588)
+> - `exporter/sentry`: Enable exporter-level batching by default (#53588)
+> - `exporter/signalfx`: Remove traces support after a period of deprecation (#53988)
+>   Traces support is removed after a period of deprecation. Use the OTLP exporter to send traces data instead.
+>   
+> - `exporter/syslog`: Enable exporter-level batching by default (#53588)
+> - `exporter/tinybird`: Enable exporter-level batching by default (#53588)
+> - `pkg/coreinternal`: Remove the stable internal.coreinternal.goldendataset.EmitV1NetworkConventions and internal.coreinternal.goldendataset.DontEmitV0NetworkConventions feature gates. (#52581)
+>   The gates reached their scheduled removal version (v0.166.0). goldendataset already generates
+>   `network.local.address`, `network.peer.address`, and `server.address` unconditionally; referencing
+>   either gate now results in an error.
+>   
+> - `processor/filter`: Remove the deprecated legacy `include`/`exclude` match configuration. Use OTTL conditions instead. (#47233)
+>   Removed options are `spans`, `metrics.include`, `metrics.exclude`, `metrics.regexp`, `logs.include` and `logs.exclude`.
+> - `processor/resource_detection`: `gcp` detector: report Cloud Functions 2nd gen (Cloud Run functions) as `gcp_cloud_run` instead of `gcp_cloud_functions` (#48159)
+>   The upstream `go.opentelemetry.io/contrib/detectors/gcp` detector checks `K_CONFIGURATION` before
+>   `FUNCTION_TARGET`, so Cloud Functions 2nd gen (Cloud Run functions) now reports
+>   `cloud.platform: gcp_cloud_run` (with `cloud.resource_id` under `//run.googleapis.com/.../services/...`).
+>   Cloud Functions 1st gen continues to report `cloud.platform: gcp_cloud_functions`.
+>   
+> - `processor/resource_detection`: `gcp` detector: report only the machine type in `host.type` on GCE instances (#50604)
+>   Previously, `host.type` on GCE reported the full metadata path
+>   (`projects/<project-number>/machineTypes/<machine-type>`).
+>   It now reports only the machine type (for example, `e2-standard-2`), matching the host semantic conventions.
+>   
+> - `receiver/k8s_cluster`: Change the default metric reporting interval to 60s (#52726)
+>   To change the collection interval back to the previous default, set the configuration:
+>   ```
+>   receivers:
+>     k8s_cluster:
+>       collection_interval: 10s
+>   ```
+>   
+> - `receiver/kubelet_stats`: Promote the `receiver.kubeletstats.cpuUsageScrapeBased` feature gate to stable. (#49477)
+>   CPU usage is always calculated from consecutive `*.cpu.time` samples and can no longer be read from the kubelet's `UsageNanoCores`. The gate can no longer be disabled.
+> - `receiver/prometheus`: Promote `receiver.prometheus.UseTargetUrlForServerAddress` feature gate to beta. (#52565)
+>   `server.address`, `server.port`, and `url.scheme` now reflect the actual host, port, and scheme of the scraped target (`__address__` and `__scheme__` after relabeling) rather than values relabeled into `instance`. If the scraped target host is `localhost`, a loopback IP (`127.0.0.1` or `::1`), or an unspecified IP (`0.0.0.0` or `::`), `server.address` is omitted even when `instance` is relabeled to a hostname.
+>   To temporarily restore the previous behavior, disable the feature gate with `--feature-gates=-receiver.prometheus.UseTargetUrlForServerAddress`.
+>   
+> - `receiver/prometheus_remote_write`: Promote `receiver.prometheus_remote_write.disableJobSplit` feature gate to beta. (#53277)
+>   The `job` label is now mapped directly to `service.name` without splitting on `/` into `service.namespace` and `service.name`.
+>   To temporarily restore the previous behavior, disable the feature gate with `--feature-gates=-receiver.prometheus_remote_write.disableJobSplit`.
+>   
+> - `receiver/sql_server`: Emit `sqlserver.page.split.rate` on direct SQL connections. (#52425)
+>   This metric is enabled by default, so direct-connection users will start receiving it.
+>
+> ### 🚩 Deprecations 🚩
+>
+> - `extension/asapclient`: Marking this extension as deprecated. (#53668)
+> - `processor/isolation_forest`: Rename the 'isolationforest' processor to 'isolation_forest'. The old 'isolationforest' type remains available as a deprecated alias. (#45339)
+> …
+
 ## 0.166.0
 
 - Upgrading from upstream version 0.165.0-11 -> 0.166.0

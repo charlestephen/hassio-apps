@@ -1,5 +1,112 @@
 # Changelog
 
+## 0.95.0
+
+- Upgrading from upstream version 0.94.0 -> 0.95.0
+
+> Upstream 0.95.0: https://github.com/activepieces/activepieces/releases/tag/0.95.0
+>
+> Activepieces 0.95.0 docks the AI chat beside every page. Admins get an Account settings page, several verified email domains and a SAML on/off switch. 157 pieces get clearer step settings, and Gmail, Microsoft Excel 365, Slack, Microsoft Teams and Todoist get a round of fixes.
+>
+> > [!IMPORTANT]
+> > **Self-hosted:** read **Before you upgrade** first. Workers now run **one flow at a time** by default, and an **invalid environment variable now stops the app from starting**.
+>
+> ## ⚠️ Before you upgrade
+>
+> ### Self-hosted setup
+>
+> | What changed | What to do |
+> | --- | --- |
+> | **Workers run one flow at a time by default.** `AP_WORKER_CONCURRENCY` now defaults to `1` instead of `5`, so the same workers handle a fifth of the concurrent flows. (#17923) | If you don't set it: set `AP_WORKER_CONCURRENCY=5` on every worker to keep today's capacity, or run five times as many workers, each sized for one flow (about 0.5 vCPU and 1 GB). |
+> | **Invalid environment variables stop the app and workers from starting.** Before, they were only logged as warnings. Booleans must be exactly `true` or `false`. Numbers must be whole and in range: `0`, `-1`, `10.5` and `30s` are refused. URLs, lists and enums are checked too. (#18037) | Search your current logs for `[validateEnvPropsOnStartup]`, and fix every variable listed there before you upgrade. |
+> | **Prewarm is one variable.** `AP_PREWARM_CACHE_ON_STARTUP` and `AP_SKIP_PREWARM_CODES` are removed, and code steps are no longer prewarmed. (#17984) | If you set `AP_PREWARM_CACHE_ON_STARTUP=true`, set `AP_ENABLE_PREWARM_PIECES=true` on your workers instead. |
+> | **`AP_CACHE_BASE_PATH` is removed.** The cache is always `/usr/src/app/cache` in the main image and `/app/cache` in the worker-only image. (#17920) | Remove the variable, and mount any cache volume at that path. |
+> | **`AP_QUEUE_UI_ENABLED` is removed.** The queue UI at `/api/ui` is on whenever `AP_QUEUE_UI_USERNAME` and `AP_QUEUE_UI_PASSWORD` are both set. (#17921) | Remove the variable. To keep the UI off, unset the username and password. |
+>
+> ### Flows and MCP clients (all editions)
+>
+> | What changed | What to do |
+> | --- | --- |
+> | **Code steps with no imports run as ES modules, in strict mode.** They start faster, but assigning to an undeclared variable now throws `ReferenceError`. Steps that import a package or use `require` run as before. (#18171) | Declare each variable where it is first assigned (`total = 0` becomes `let total = 0`), then publish the flow again. |
+> | **`ap_get_piece_props` no longer returns the project's connections** to external MCP clients. (#16984) | Call `ap_list_connections` instead. |
+>
+> ### Pieces
+>
+> 47 pieces change behavior in this release. Existing steps keep running on the piece version they were built with, so a change only applies when you upgrade a step. They are summarized under **Piece breaking changes** at the end of these notes, and each one is explained with its fix on the [Breaking Changes](https://www.activepieces.com/docs/install/reference/breaking-changes) page.
+>
+> ## ✨ What's new
+>
+> ### AI chat, beside every page (Enterprise and Cloud)
+>
+> - **Docked everywhere.** The chat sits beside every page, or opens full page at `/chat`, with the same conversation in both. On phones it opens as a bottom sheet, and it has keyboard shortcuts. (#17375, #17376, #17382, #17386)
+> - **Knows where you are.** The chat knows the page, flow or table you have open. It opens what it edits, offers a link instead of moving you while you're busy, and marks what it changed in the builder. Open flows and tables refresh when the chat creates, deletes or turns them on. (#17387, #17511, #17385, #17512, #17510, #17519)
+> - **New cards** for questions, pickers, approvals, results, artifacts and flow builds, plus a live build card while a flow is being built. (#17965, #18156, #16986)
+> - **Faster flow building.** The chat builds a flow with routers in one call and batches edits. (#16985)
+> - **History and models.** A history list with rename and delete, the chat title as the conversation switcher, and a model picker in the composer that shows up to 30 models per provider. (#17381, #17380, #17977, #18235)
+> - **For platform admins,** the chat can read and change platform settings, and it describes each change it makes. (#17781, #18002)
+> - The chat warns you when a message looks like an API key, and it builds automations, not standalone apps. (#18234, #18297)
+>
+> ### Account and platform admin
+>
+> - **Account settings** is now its own page. Users can edit their name, and Cloud users can change their own email. (#17925, #17989)
+> - **Several email domains:** add, verify and remove them on the Authentication page. (#17677)
+> - **SAML SSO** has an on/off switch. Existing SAML setups are migrated automatically. (#17884)
+> - **Analytics:** Impact moves into platform admin as Analytics. (#17955)
+> - **Large admin tables are paginated:** users, templates, secret managers, event destinations and trigger health. Users can be filtered by status, and deactivated users are hidden by default. (#17193, #17191)
+> - **Admin settings** pages show loading states, report errors where they happen, and offer a retry. (#17785)
+> - **`connection.failed` event** in audit logs and event destinations when a connection moves to an error state. (#18217)
+> - The Turnstile captcha now protects more public authentication endpoints. (#17798)
+>
+> ### Builder and runs
+>
+> - **Outdated steps are marked** on the canvas, and you can update every step of the same piece at once. (#18013)
+> - **Open a subflow's run** straight from its Call Flow step. (#18019)
+>
+> ### AI, agents and knowledge bases
+>
+> - **More embedding providers:** knowledge bases can embed through LiteLLM, OpenAI-compatible and Cloudflare AI Gateway keys, and they re-index when you change the embedding model. (#18030, #18179, #18033)
+> - **Self-hosted web search:** AI web search can run on your own SearXNG. (#17986)
+> - **MCP clients can list and run your saved agents.** (#18243)
+> - AI capabilities check the service key when you save it. (#18015)
+> - The settings now say clearly that choosing an AI tier swaps the model everywhere. (#18127)
+>
+> ### Self-hosting and operations
+>
+> - **Prometheus metrics:** `GET /v1/worker-machines/sandbox-metrics/prometheus` reports sandbox memory, V8 heap and per-piece memory for every worker. Self-hosted only. (#17811, #17809)
+> - **`AP_RECYCLE_SANDBOX_AT`:** recycle a reused sandbox once its memory reaches a percentage of `AP_SANDBOX_MEMORY_LIMIT`. (#17813)
+> - **S3 without keys:** leave `AP_S3_ACCESS_KEY_ID` and `AP_S3_SECRET_ACCESS_KEY` unset to use the AWS default credentials (IAM role, IRSA or instance profile). `AP_S3_USE_IRSA` is deprecated. (#17918)
+> - **`AP_USE_CDN_FOR_BUNDLES`** (off by default): download official piece bundles from the Activepieces CDN, with npm as the fallback. (#17918)
+> - The `latest` Docker image tag now follows the newest self-hosted release. (#17981)
+>
+> ### Translations
+>
+> - Connection fields, repeatable rows, hint text and output labels can now be translated. (#18245)
+> - The chat greeting, chat errors and not-found pages now appear in your language. (#18042, #18045, #18099)
+>
+> ## 🐞 Fixes
+>
+> - API Redis connections no longer drop every 30 seconds. (#18300)
+> - A failed publish keeps the previous flow version live. (#18212)
+> - A Slack retry of the same event no longer runs the flow twice. (#18125)
+> - Webhooks from QuickBooks and other CloudEvents senders now start flow runs. (#17665)
+> - OAuth2 connections finish when the provider's COOP header drops `window.opener`. (#17978)
+> - Large uploads go straight to S3 instead of through the proxy. (#17641)
+> - Values picked in the data selector reach custom properties and are never stale. (#18178)
+>
+> <details>
+> <summary><b>All other fixes</b></summary>
+>
+> **Agents and AI**
+> - A flow stops when its agent step runs too long. (#18307)
+> - Flow agents no longer finish with empty output fields. (#18304)
+> - Agents on Claude Sonnet 5.5 and Opus 5.5 no longer fail on their last step. (#18302)
+> - A chat turn no longer fails after loading a skill on Claude 5 models. (#18194)
+> - Agents whose MCP tool uses a token, API key or headers save again after a reload. (#18221)
+> - Agent tools keep working when a piece release renames a field, and they pick a real option in dropdowns whose values are objects. (#18100, #18101)
+> …
+>
+> 1 older upstream releases omitted.
+
 ## 0.94.0
 
 - Upgrading from upstream version 0.93.0-2 -> 0.94.0

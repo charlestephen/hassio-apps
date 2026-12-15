@@ -1,5 +1,64 @@
 # Changelog
 
+## 4.3.0
+
+- Upgrading from upstream version 4.2.1 -> 4.3.0
+
+> Upstream v4.3.0: https://github.com/bluewave-labs/Checkmate/releases/tag/v4.3.0
+>
+> ## What's Changed
+>
+> **A built-in MCP server leads this release.** AI agents such as Claude and Codex can now work with your monitors, incidents, maintenance windows, notification channels, status pages and tags, signing in with an API key. API keys gain a role, stored secrets are no longer returned by the API, and Checkmate tells you in the app when a new incident opens.
+>
+>   ### Features
+>
+>   - MCP server: Checkmate serves the Model Context Protocol at `/api/v1/mcp`, with 34 tools for monitors, checks, incidents, maintenance windows, notification channels, status pages, tags and server diagnostics. It is off by default. An admin switches it on in the "API keys" tab in Settings, with no restart
+>   - An agent signs in with an API key and is offered only the tools its key allows. The page that shows a new key also shows the setup for your agent, ready to copy. A guide is in `docs/mcp.md`
+>   - API keys have a role, User or Admin, chosen with the scope when the key is created. A User key sees what any team member sees. An Admin key also reaches what only admins see, and is needed to change anything. The key list shows each key's role and scope
+>   - API keys reach notification channels and server diagnostics, which were closed to keys
+>   - A `write` scope now includes `read` for the same area, and reading an admin-only endpoint needs an Admin key with a `read` scope instead of a `write` scope
+>   - In-app incident notifications: a bell shows how many incidents opened since you last looked, with a drawer listing them. The count also shows in the browser tab title, and a toast appears when a new incident arrives
+>   - HTTP monitors can send custom request headers, set on the advanced step of the monitor form
+>   - Docker monitors can reach a plain `tcp://` host without TLS. A "Use TLS" switch, on by default, appears for `tcp://` hosts, with a warning when it is off
+>   - Hovering a sidebar item opens a card that explains the area, with examples and a link to the docs
+>
+>   ### Fixes
+>
+>   - Stored secrets are no longer returned by the API: proxy passwords, the PageSpeed API key and email password in Settings, and a notification channel's bot token, webhook URL and ntfy topic. Forms show that a value is stored, and leaving the field blank keeps it
+>   - Deleting a tag or notification channel no longer removes it from another team's monitors (#4361)
+>   - A user invited with uppercase letters in their email can log in (#4360)
+>   - Geo checks show a location as down when it cannot reach the target. Those results were dropped (#4337)
+>   - Extending a one-time maintenance window keeps it until its new end time. It could be deleted at the old one (#4334)
+>   - Editing only the start or only the end of a maintenance window through the API can no longer save a window that ends before it starts
+>   - Uptime detail tables return to the first page when the date range changes, instead of showing an empty page (#4333)
+>   - Editing a Docker monitor to turn TLS off, or to move it to a host that does not use TLS, removes its stored CA, certificate and key
+>   - Critical advisories in maplibre-gl and cross-spawn are cleared
+>
+>   ### Upgrade notes
+>
+>   - No new environment variables
+>   - Migration 0017 sets when each user last saw their notifications, so existing incidents do not show as new
+>   - Migration 0018 moves a channel's webhook URL from `address` to `webhookUrl`, and PagerDuty's integration key to `accessToken`
+>   - Migration 0019 marks proxies, settings and notification channels that have a stored secret
+>   - Migration 0020 gives every API key a role. A key with any `write` scope becomes an Admin key and any other key a User key, so existing keys can do what they could before
+>   - API change: secrets are write-only. Responses carry a flag in place of the value: `passwordSet` on proxies, `pagespeedKeySet` and `emailPasswordSet` in settings, and `accessTokenSet`, `webhookUrlSet` and `topicSet` on notification channels. On edit, an empty or omitted secret is kept, a value replaces it, and `clear<Field>: true` removes it
+>   - API change: webhook, Slack, Discord, Teams, Rocket.Chat and Mattermost channels take their URL in `webhookUrl`, and PagerDuty takes its key in `accessToken`. They no longer use `address`
+>   - API change: API key responses include `role`, and `POST /api-keys` accepts one
+>   - An Admin key can read every monitor's secrets through the JSON export, even with a read-only scope. Give one only to a tool you would trust with those
+>
+>   ### Maintenance
+>
+>   - The OpenAPI spec says which role of API key each endpoint needs, and MCP tools are generated from the same route tables as the REST API
+>   - Secret fields share one helper on the server and one form field in the client
+>   - Boolean query and body values are parsed by one helper
+>   - An end to end test covers hardware monitors, and the shutdown tests no longer leave a timer running
+>
+> ## New Contributors
+> * @PavelKopecky made their first contribution in https://github.com/bluewave-labs/Checkmate/pull/4359
+> * @SRohithkanna made their first contribution in https://github.com/bluewave-labs/Checkmate/pull/4347
+>
+> **Full Changelog**: https://github.com/bluewave-labs/Checkmate/compare/v4.2.1...v4.3.0
+
 ## 4.2.1
 
 - Upgrading from upstream version 4.2.0 -> 4.2.1
