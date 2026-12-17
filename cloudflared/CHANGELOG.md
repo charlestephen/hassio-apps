@@ -1,5 +1,41 @@
 # Changelog
 
+## 2026.12.1
+
+- Upgrading from upstream version 2026.12.0 -> 2026.12.1
+
+> Upstream 2026.12.1: https://github.com/cloudflare/cloudflared/releases/tag/2026.12.1
+>
+> ### SHA256 Checksums:
+> ```
+> cloudflared-amd64.pkg: 76acb1c5a9bf90e86e04c7b49fc7a1879c3960a47a2e64ca226223f4e093c4c0
+> cloudflared-arm64.pkg: 9d2d74dcdc90ff2aa2d55d06e6e0cd13c097c6bb1cc5c186765b23a0e8b8e2ed
+> cloudflared-darwin-amd64.tgz: 74334170b013434334d5575d868b82006fed7a69ce8de14639382a6c4608b43e
+> cloudflared-darwin-arm64.tgz: 872ccacd4f19360dd8a96f24b80bdae766ed7a8771cf3b8d69dbad864d6da079
+> cloudflared-fips-linux-amd64: 88e234a2709e33b622b186d6a3cba0628721545a5b2ea9c7aa88a1156f27c57a
+> cloudflared-fips-linux-amd64.deb: d6ca9c82b81280eb236ccf4b4d8d2a647f6acf1124a2d5db80c3e7992d376cdc
+> cloudflared-fips-linux-x86_64.rpm: b30d59ed6ccfa0b4dbf892ebe1c929a02ec08ebf3d475691b4317264b47e381d
+> cloudflared-linux-386: a711879d71ec90d60e6fa2b45bad9855292f14201372a1e0ed6d60cdbb23e5fa
+> cloudflared-linux-386.deb: cfe358c4d0fdfb24dcb70215405363bd54d3deaecf37db50a2d4795322566bfd
+> cloudflared-linux-386.rpm: 37c9938d49c9490baf747aacb2bdf780830b92bb01a9e72ae6be7d4d7bd60d61
+> cloudflared-linux-aarch64.rpm: 46cf0a31e441728939e13667b656fa20ef359753ffc150233d6e2b6b8bf1c91d
+> cloudflared-linux-amd64: 0b11d07d65a43a66da5f9a883a8defe8aa5da0d69b4cfcf461601cd32cbf7657
+> cloudflared-linux-amd64.deb: cccb00ab64ad6363f43acad755f37a167dd4942e7fe51de6e9d35f2d1afa1be0
+> cloudflared-linux-arm: 9abbc69b4a2474653c057f92f03ab2cb02e026ceb85231cba2461877290225e1
+> cloudflared-linux-arm.deb: 8300f9916d5661c50e1f817d797aef2c94077a8ff331b4346f65f65932e25c19
+> cloudflared-linux-arm.rpm: 04c28f451f7470852270f4b10633e19bdec976a249d99b7d33561e14a6049f2b
+> cloudflared-linux-arm64: b577984c074b37547753266775915340caf31b43893d26f62093bec172b89ae9
+> cloudflared-linux-arm64.deb: 12eb7da7d26b901eb3034352b0d13a70368dabf85fdce53373d26e008d49dd05
+> cloudflared-linux-armhf: c9d42486f30350fe2ab6317438315f5316478c97e6369d9bae80bfa23f7c1c42
+> cloudflared-linux-armhf.deb: 77c6d8fff405a36aa457be0bd858b096c45b5ba96495c65c38ec82283fa87bb2
+> cloudflared-linux-armhf.rpm: 87740ea874f06cfcbb0f26306ba135ae67a2c3dda12d05a155a390b630ee4d23
+> cloudflared-linux-x86_64.rpm: 0d7e78f67e45442d63ce4d4589799b2e57e1802a12c5024a284bdc6ee0f80730
+> cloudflared-windows-386.exe: a0ced322915f9daf6ec94d17c0873ee1b50a02a1f5a78768231bb0fdf7e0e34e
+> cloudflared-windows-386.msi: 293b56d2aa2f34fb92f1bf82cd7d2f8a5a892764d1c79fccd35ef3f65d7ad3c9
+> cloudflared-windows-amd64.exe: a2d069c637a199e208a83fc38247ae7cccd128d90d2335ed74f31224cb83db3b
+> cloudflared-windows-amd64.msi: c41c317b8f1d88feb365ebefcc459a72cbd1e8e485e082b2a91e76ff2e1c6665
+> ```
+
 ## 2026.12.0
 
 - Upgrading from upstream version 2026.11.2 -> 2026.12.0
