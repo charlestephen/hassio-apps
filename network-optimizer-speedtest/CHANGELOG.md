@@ -1,5 +1,110 @@
 # Changelog
 
+## 2.12.3
+
+- Upgrading from upstream version 2.12.2 -> 2.12.3
+
+> Upstream v2.12.3: https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.3
+>
+> > **On-Site Agent update (optional):** the On-Gateway Agent applies blocklist changes much more efficiently (see **Threat Intelligence** below). It also carries every Agent fix and improvement since v2.11.0. Open **Settings - Multi-Site / Agents**, expand your Site, and press **Upgrade**. If you updated the Agent on a v2.12.3 preview, you're set.
+>
+> Automatic Blocking's blocklist updates no longer spike Gateway CPU, and the updates send a fraction of the data down the Agent's tunnel. Firmware Rollout's Paces are also much faster, and Security Audit now checks CyberSecure Intrusion Prevention.
+>
+> See [v2.12.2 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.2), [v2.12.1 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.1), and [v2.12.0 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.0) for what's new in v2.12.0+.
+>
+> ## Threat Intelligence
+>
+> ### Blocking
+>
+> - **Automatic Blocking updates no longer spike Gateway CPU on an On-Gateway Agent** (#1490, thanks @dpackham for the report and @mscrivo for the testing) - every ban change and every 10-minute resend used to rebuild all of the Public Block Lists entries on your Gateway (about 3 seconds of CPU each time on a UDR7) and send the whole set down the Agent's tunnel, up to a few hundred MB a day. Now only the entries that changed go out and get applied, so the tunnel carries a few MB a day and an unchanged resend no longer spikes Gateway CPU.
+>
+> ### Threat Timeline
+>
+> - **Fix: Malicious Hosts blocks showed as High events on UniFi Network 11.2** - Network 11.2 lists what its Malicious Hosts protection blocks as medium-risk flows, so an upgraded Site's blocked event count jumped and its Threat Timeline filled with High events. These events now show as Malicious Hosts at Low, and events already stored drop to Low when you update.
+> - **Fix: the Threat Timeline redrew from blank every 30 seconds** - the chart now refreshes in place. A drag across the chart also sets the time range on desktop, like the other time charts, and every card on **Overview** follows that range.
+>
+> ## Firmware Rollout
+>
+> - **Much faster Paces** (thanks DigitalStorm on Discord for the request) - in our simulation of a large wired Site (25 Switches, 32 Access Points), **Fast** goes from about two hours to half an hour, and **Balanced** from nearly four hours to an hour and a half. **Fast** gets there by upgrading each level of the Site together, so Wi-Fi can drop across the Site while a wave reboots.
+> - **If you had Fast selected, you're on Balanced now** - the new Fast trades coverage for speed, so no Site gets it without choosing it. Pick it again under **Pace**, which an Autopilot Site now sets on the **Autopilot Configuration** card.
+> - **Fix: a Device that wasn't really online could become its model's canary** (thanks DigitalStorm on Discord for the report) - an Isolated mesh Access Point (or one stuck in Heartbeat Missed or a similar state) could be picked, and when it was skipped at its turn, every Device of its model was skipped with it. Canaries are now online Devices only, and Devices offline when the Plan is made upgrade last, ahead of the Gateway.
+>
+> ## Security Audit
+>
+> - **CyberSecure Intrusion Prevention findings** - Security Audit now flags Intrusion Prevention that's off, set to Notify, or missing a Network from **Selected Networks** (Management and camera Networks aside), and **Fix it for me** repairs each finding with the categories and Networks UniFi Network picks itself. With Gateway SSH, Security Audit also checks that Suricata is actually inspecting and blocking on each Selected Network, and Change Control now scores turning Intrusion Prevention down as a regression.
+>
+> ## Performance Tweaks
+>
+> - **UniFi OS 6.1.11 EA on the UXG line** - supported, verified against the UXG-Fiber and UXG-Max 6.1.11 firmware images and live-verified on a UXG-Fiber.
+>
+> ## Multi-Site
+>
+> - **Filter Sites** - with more than 10 Sites, **Multi-Site** gets a search by Site name, UniFi Console name, or Gateway model (each card shows the Gateway model now). A **Needs Attention** toggle narrows the page to Sites with a disconnected Console, an offline Agent, a license problem, or Site Health down, and the overview card at the top counts those Sites.
+> - **Each Site's WAN addresses in Trusted Sources** - hover a Site's name in the **Trusted Sources** table on **Settings - Multi-Site / Agents** for its current WAN addresses, each with copy and **Trace**.
+> - **Fix: false On-Site Agent offline Alerts during a Gateway update** - a Firmware Rollout or Device Restart of the Gateway in front of Network Optimizer no longer raises offline and reconnected Alerts for Agents that were fine.
+>
+> ## Dashboard
+>
+> - **Threat Trends shows which hours stood out** - the **Threat Trends** line turns amber, then red, where an hour ran well above the Site's normal for the day or carried High or Critical events, so a Site that is always a little noisy doesn't sit in red all day.
+>
+> ## Change Control
+>
+> - **Fix: Accept as Baseline didn't stick** - the Baseline was dropped right after you accepted it, so the Site read **No Baseline** and Drift from Baseline had nothing to compare against. **If you accepted a Baseline before this update, accept it again, or click Set as Baseline on its Snapshot** (that button was never affected).
+> - **Fix: DNS redirects from Fix it for me could break the NAT rule list on UniFi Network 11.2.48 EA** - the redirects were created with no rule order, which 11.2.48 EA fails to load, and the Change alert then reported missing DNS protection. Change Control now orders every NAT rule it creates and adds the missing order to existing redirects while the Site is still on 11.1 (logged in the **Audit Log**).
+> - **Fix: a setting UniFi Network 11.2 EA removed showed as Drift from Baseline** - Identity Certificate All Users no longer counts, and **Return to Baseline** leaves it out.
+> - **Fix: Wi-Fi PHY on the Timeline read far too high with a wireless mesh Access Point** - the mesh backhaul counted as a Client. Wi-Fi PHY now reads Clients only, and hours from before the update keep the old reading.
+> - **Fix: Set Up Zones could leave Network Optimizer unreachable from Internal** - when Network Optimizer runs on a Network you put in a Servers Zone, the **Server Services** port group the Plan created left out Network Optimizer's ports. The group now includes Network Optimizer's web UI, speed test, and iperf3 ports (your reverse proxy's port when you use one).
+>
+> ## Wi-Fi Optimizer
+>
+> ### Channel Recommendation
+>
+> - **Fix: Channel Recommendation counted your own Access Points as channel noise** - that could flip the 2.4 GHz plan back and forth between runs. Channel Recommendation now also plans with how loudly your Access Points hear each other, which the floor plan alone can miss.
+>
+> ### RF Environment
+>
+> - **Hidden Wi-Fi Direct networks name their Client** - a streaming stick like a Roku puts a hidden Wi-Fi Direct network on the air, usually on its Access Point's channel, so the network read as a mystery neighbor on your own channel. **Neighboring Networks** now shows which of your connected Clients each network comes from.
+>
+> ### Client Stats
+>
+> - **Satisfaction for each Client** - each online Client now shows UniFi Network's satisfaction score, as a sortable column on desktop and in the Client's details.
+>
+> ## Client Performance - Connection
+>
+> - **Fix: Connection History showed the wrong band** - a Client that changed band on the same Access Point showed one band for the whole bar (a Client on 6 GHz all day showed as 2.4 GHz). Each bar now splits where the band changed.
+>
+> ## Monitoring
+>
+> ### Live Traffic
+>
+> - **Fix: Live Traffic stuttered on a busy Site** - with a long flow list, every update dropped the page to about 15 fps, even on a fast desktop. The rows and **Where It's Going** now move at full frame rate.
+>
+> ### LAN Topology Flow Map / 3D LAN Flow Map
+>
+> - **The 3D LAN Flow Map's scroll wheel zooms toward the pointer** - in **Map** mode the wheel used to only walk forward and back.
+> - **Fix: a Device Bridge's throughput froze** - the line to a Device Bridge and its Client held one reading for up to 5 minutes at a time. The line now changes with each reading from your UniFi Console.
+>
+> ### Latency & Packet Loss
+>
+> - **Fix: lines added after a link stayed dim on the Latency & Packet Loss charts** - after a link opened the charts on one Target (the Dashboard's packet-loss link, for one), every line you added with the chips drew faded until you pressed **Clear series filter**. A line you add now draws at full strength.
+>
+> ## Fixes
+>
+> - **Fix: coming back to the app reloaded the page and lost what you'd typed** - this hit the iPhone and iPad home-screen app most, where a short trip to another app was enough. The page now picks up where you left it, unsaved entries included, if you're back within half an hour.
+>
+> ## Installation
+>
+> **Windows**: Download the MSI installer below
+>
+> **Docker (Upgrade)**:
+> ```bash
+> docker compose pull && docker compose up -d
+> ```
+>
+> **macOS** (native, recommended for accurate speed tests vs Docker Desktop):
+> ```bash
+> …
+
 ## 2.12.2
 
 - Upgrading from upstream version 2.12.1 -> 2.12.2
