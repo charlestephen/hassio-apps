@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.17.1
+
+- Upgrading from upstream version 2.16.0 -> 2.17.1
+
+> Upstream v2.17.1: https://github.com/homarr-labs/homarr/releases/tag/v2.17.1
+>
+> # Homarr v2.17.1: Fix widget placement across deck layouts
+>
+> Adding a widget no longer fails when it fits the selected deck layout but another layout is full.
+>
+> ## Fixed
+>
+> - **Card decks:** Widgets are added at the chosen position in the selected layout. Other layouts find space on the same card, growing non-scrollable decks vertically when needed. If the chosen cell is no longer free, the editor keeps the draft open instead of silently moving the widget. by @ajnart in [#7938](https://github.com/homarr-labs/homarr/pull/7938)
+>
+> **Full Changelog**: https://github.com/homarr-labs/homarr/compare/v2.17.0...v2.17.1
+>
+> 1 older upstream releases omitted.
+
 ## 2.16.0
 
 - Upgrading from upstream version 2.15.0 -> 2.16.0
