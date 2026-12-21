@@ -1,5 +1,20 @@
 # Changelog
 
+## 17
+
+- Upgrading from upstream version 16-1 -> 17
+
+> Upstream v17: https://github.com/latchset/tang/releases/tag/v17
+>
+> ## What's Changed
+> * Return ECMR public key (tang_pub) in /rec/$kid response by @sarroutbi in https://github.com/latchset/tang/pull/164
+> * Bump actions version to avoid Github warnings by @sarroutbi in https://github.com/latchset/tang/pull/168
+> * Tang Hybrid PQC Recovery implementation by @sarroutbi in https://github.com/latchset/tang/pull/165
+> * Release tang version 17 by @sarroutbi in https://github.com/latchset/tang/pull/169
+>
+>
+> **Full Changelog**: https://github.com/latchset/tang/compare/v16...v17
+
 ## 16-1
 
 - Publish on host port 7500 instead of 8888 to avoid clashing with Gluetun. Update existing Clevis bindings to the new port.

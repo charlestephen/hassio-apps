@@ -1,5 +1,103 @@
 # Changelog
 
+## 1.16.3
+
+- Upgrading from upstream version 1.15.9 -> 1.16.3
+
+> Upstream v1.16.3: https://github.com/chr0nzz/traefik-manager/releases/tag/v1.16.3
+>
+> ## v1.16.3
+>
+> **Enhancements:**
+> - **[routes]** A route that uses a Docker or other provider service now shows the address Traefik sends traffic to, with a **Use another port** button that switches it to its own backend with the IP filled in, for containers where Traefik picks the wrong port (HTTP, TCP and UDP, on the host and on agents) ([#326](https://github.com/chr0nzz/traefik-manager/pull/326))
+> - **[routes, static config]** Backend TLS settings for servers transports: TLS versions, cipher suites and curve preferences (including post-quantum ones) on a route's transport, and on the default HTTP and TCP servers transports in the static config, plus the strict HTTP servers transport option (Traefik 3.7.22+ or 3.8.2+) ([#327](https://github.com/chr0nzz/traefik-manager/pull/327))
+> - **[routes, agents]** Outbound requests now identify themselves: `traefik-manager/<version>`, route checks add `(health check)` so they can be filtered out of access logs, and agents send `traefik-manager-agent/<version>` ([#328](https://github.com/chr0nzz/traefik-manager/pull/328))
+> - **[routes]** The HTTP route form groups the options after Pass Host Header into Backend TLS, Timeouts, Headers and Certificate tabs, with a dot on tabs that have values; editing a route opens the first one ([#329](https://github.com/chr0nzz/traefik-manager/pull/329))
+>
+> **Bug fixes:**
+> - **[routes]** Renaming a route to, or creating a route with, a name another route of the same protocol already uses is now refused with an error instead of silently replacing that route (HTTP, TCP and UDP, on the host and on agents) ([#330](https://github.com/chr0nzz/traefik-manager/pull/330))
+> - **[notifications, crowdsec, oidc, git backup, agents]** Outbound requests that send credentials no longer follow redirects, and the OIDC provider URL must match the issuer in its discovery document (Microsoft Entra domain tenants keep working) ([#331](https://github.com/chr0nzz/traefik-manager/pull/331))
+> - **[traefik]** Traefik API requests from the host no longer follow redirects, matching the agent; a redirect is logged with a hint to use the final URL ([#332](https://github.com/chr0nzz/traefik-manager/pull/332))
+>
+> Upstream v1.16.2: https://github.com/chr0nzz/traefik-manager/releases/tag/v1.16.2
+>
+> ## v1.16.2
+>
+> **Bug fixes:**
+> - **[crowdsec]** CrowdSec decision cache no longer grows past the live decisions: it fully resyncs hourly and drops expired decisions, on the host and on agents ([#324](https://github.com/chr0nzz/traefik-manager/pull/324))
+>
+> Upstream v1.16.1: https://github.com/chr0nzz/traefik-manager/releases/tag/v1.16.1
+>
+> ## v1.16.1
+>
+> **Enhancements:**
+> - **[auth]** Sensitive account and sign-in changes ask for the current password ([#313](https://github.com/chr0nzz/traefik-manager/pull/313))
+> - **[agents]** Agent compose wizard can mount `acme.json` read-write so certificates can be removed through an agent ([#310](https://github.com/chr0nzz/traefik-manager/pull/310))
+> - **[static]** Traefik restarts are rate limited, on the host and on agents ([#312](https://github.com/chr0nzz/traefik-manager/pull/312))
+> - **[agents]** Agent limits request size and only writes `.yml` or `.yaml` config files ([#305](https://github.com/chr0nzz/traefik-manager/pull/305))
+> - **[routes]** Routes load faster on the host and on agents: each config file is read once and Traefik and agent lookups run in parallel ([#319](https://github.com/chr0nzz/traefik-manager/pull/319))
+> - **[logs]** Logs tab line count buttons are set in Settings - System Monitoring - Logs or `LOG_LINE_STEPS`, up to 50,000 lines on the host and on agents, and large logs load much faster ([#321](https://github.com/chr0nzz/traefik-manager/pull/321))
+>
+> **Bug fixes:**
+> - **[agents]** Agent reads `RESTART_METHOD` in any case ([#302](https://github.com/chr0nzz/traefik-manager/pull/302))
+> - **[agents]** Agent supports a `unix://` `DOCKER_HOST` ([#303](https://github.com/chr0nzz/traefik-manager/pull/303))
+> - **[agents]** Agent restart reports Docker API errors before restarting ([#304](https://github.com/chr0nzz/traefik-manager/pull/304))
+> - **[auth]** Startup log now shows the OIDC provider URL instead of an empty value ([#306](https://github.com/chr0nzz/traefik-manager/pull/306))
+> - **[static]** Agent checks YAML and plugins in use before saving the static config ([#307](https://github.com/chr0nzz/traefik-manager/pull/307))
+> - **[static]** Static status answers with the same fields on host and agent ([#308](https://github.com/chr0nzz/traefik-manager/pull/308))
+> - **[certs]** Certificate management explains agent errors ([#309](https://github.com/chr0nzz/traefik-manager/pull/309))
+> - **[api]** API keys are revoked by id ([#311](https://github.com/chr0nzz/traefik-manager/pull/311))
+> - **[static]** Restart limits count every restart an agent reports and never give back more than was taken ([#316](https://github.com/chr0nzz/traefik-manager/pull/316))
+> - **[routes]** A config file that fails to parse or has a malformed section no longer breaks the Routes tab: other files still show and the bad file is listed in the config error banner, on the host and on agents ([#320](https://github.com/chr0nzz/traefik-manager/pull/320))
+> - **[logs]** Agent Logs tab no longer drops the oldest line when the log is shorter than the selected line count ([#321](https://github.com/chr0nzz/traefik-manager/pull/321))
+> - **[ci]** Base branch check on pull requests runs again ([#300](https://github.com/chr0nzz/traefik-manager/pull/300))
+>
+> **Documentation:**
+> - **[tm cli]** tm-docker next to a Linux service Traefik ([#301](https://github.com/chr0nzz/traefik-manager/pull/301))
+> - **[tm cli]** `tm forget` and choosing an install when several are known ([#314](https://github.com/chr0nzz/traefik-manager/pull/314))
+>
+> Upstream v1.16.0: https://github.com/chr0nzz/traefik-manager/releases/tag/v1.16.0
+>
+> ## v1.16.0
+>
+> **Enhancements:**
+> - **[static]** The entry point form refuses HTTP/3 and a `/udp` entry point on the same port, which stops Traefik from starting, and the raw editor warns about it ([#273](https://github.com/chr0nzz/traefik-manager/pull/273), thanks @stopspazzing)
+> - **[middlewares]** The Gatekeeper wizard uses `?rule=` instead of `?policy=`, which needs Gatekeeper v1.0.2 or newer ([#281](https://github.com/chr0nzz/traefik-manager/pull/281))
+> - **[routes]** Traefik 3.8: router timeouts, backend read and write timeouts, and backend certificate names ([#286](https://github.com/chr0nzz/traefik-manager/pull/286))
+> - **[middlewares]** Traefik 3.8: Tap wizard, and streaming without buffering in the Buffering wizard ([#286](https://github.com/chr0nzz/traefik-manager/pull/286))
+> - **[services]** Traefik 3.8: stream the request body to the mirrors of a mirroring service ([#286](https://github.com/chr0nzz/traefik-manager/pull/286))
+> - **[static]** Traefik 3.8: reuse the private key on renewal, and the Yaegi v2 plugin engine ([#286](https://github.com/chr0nzz/traefik-manager/pull/286))
+> - **[static]** Traefik restarts through a socket proxy with `ALLOW_RESTARTS=1`, `POST=1`, `CONTAINERS=0` and `EVENTS=0`, on the host and on agents. Set `STATIC_CONFIG_PATH`, `TRAEFIK_CONTAINER` and `RESTART_METHOD` explicitly with these settings ([#291](https://github.com/chr0nzz/traefik-manager/pull/291))
+> - **[static]** TM and agents show a notice when the socket proxy also lists containers ([#291](https://github.com/chr0nzz/traefik-manager/pull/291))
+> - **[static]** A failed Traefik restart shows why, on the host and on agents ([#291](https://github.com/chr0nzz/traefik-manager/pull/291))
+> - **[agents]** Changing an agent URL needs the agent's current API key, and an agent URL that answers with a redirect is not followed: set the final URL ([#293](https://github.com/chr0nzz/traefik-manager/pull/293))
+> - **[auth]** Turning sign-in on or off, the external auth acknowledgement, saving OIDC, a forced password change and managing an agent's own API keys need a browser session: API keys get `403` ([#292](https://github.com/chr0nzz/traefik-manager/pull/292))
+> - **[api]** The settings API returns only the settings it needs ([#294](https://github.com/chr0nzz/traefik-manager/pull/294))
+>
+> **Bug fixes:**
+> - **[routes]** Disabled routes keep showing their certificate resolver, TLS and other settings on web and mobile, and editing one no longer drops settings from its saved configuration ([#274](https://github.com/chr0nzz/traefik-manager/pull/274))
+> - **[routes]** Editing a TCP route keeps its `tls.domains` and `tls.options` ([#275](https://github.com/chr0nzz/traefik-manager/pull/275))
+> - **[routes]** Fixed TCP routes being saved with `certResolver: __disabled__` when TLS was on and the resolver was set to No TLS ([#278](https://github.com/chr0nzz/traefik-manager/pull/278))
+> - **[routes]** Fixed editing or cloning a route dropping TLS domains: every `tls.domains` entry is kept, and TCP clones keep their TLS options ([#279](https://github.com/chr0nzz/traefik-manager/pull/279))
+> - **[services]** Deleting or disabling a route no longer removes a service that an `errors` or `tap` middleware uses, deleting such a service is refused, and renaming it updates the middleware ([#282](https://github.com/chr0nzz/traefik-manager/pull/282))
+> - **[logs]** Access log lines with quotes in the user agent or referer keep their router, service and duration ([#283](https://github.com/chr0nzz/traefik-manager/pull/283))
+> - **[routes]** Saving a route keeps custom `forwardingTimeouts`, and streaming only shows on when its three timeouts match the preset ([#284](https://github.com/chr0nzz/traefik-manager/pull/284))
+> - **[plugins]** Editing or updating a plugin keeps its `settings` ([#285](https://github.com/chr0nzz/traefik-manager/pull/285))
+> - **[i18n]** Two texts showed in English in several languages ([#288](https://github.com/chr0nzz/traefik-manager/pull/288))
+> - **[agents]** An agent update with a body that is not a JSON object is refused with `400` ([#293](https://github.com/chr0nzz/traefik-manager/pull/293))
+> - **[build]** `scripts/setup-assets.sh` unpacks vendor assets in its own temporary folder ([#295](https://github.com/chr0nzz/traefik-manager/pull/295))
+> - **[routes]** The route detail panel shows Traefik 3.8 router timeouts ([#297](https://github.com/chr0nzz/traefik-manager/pull/297))
+> - **[auth]** The login page uses the theme chosen in the browser before the server default ([#296](https://github.com/chr0nzz/traefik-manager/pull/296))
+>
+> **Documentation:**
+> - **[tm cli]** Update Traefik and CrowdSec with `tm update`, or one of them with `tm update traefik` or `tm update crowdsec`, plus `--check`, `--pin`, `--major`, `--hub` and `--adopt` ([#270](https://github.com/chr0nzz/traefik-manager/pull/270))
+> - **[readme]** New star history chart ([#272](https://github.com/chr0nzz/traefik-manager/pull/272))
+> - **[readme]** New dark and light hero images, and a link to the screenshots ([#289](https://github.com/chr0nzz/traefik-manager/pull/289))
+> - **[docker]** Socket proxy examples use `tecnativa/docker-socket-proxy:3.4` pinned by digest with the new settings ([#291](https://github.com/chr0nzz/traefik-manager/pull/291))
+> - **[security]** Lists what API keys can do with agents and what needs a browser session ([#292](https://github.com/chr0nzz/traefik-manager/pull/292))
+> - **[docs]** Screenshots retaken on Traefik 3.8.0 ([#299](https://github.com/chr0nzz/traefik-manager/pull/299))
+> - **[tm cli]** tm 1.16.1: how installs are found, `--dir` with `sudo tm`, service user changes, `tm update` exit code and the release channel ([#298](https://github.com/chr0nzz/traefik-manager/pull/298))
+
 ## 1.15.9
 
 - Upgrading from upstream version 1.15.6-1 -> 1.15.9
