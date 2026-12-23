@@ -1,5 +1,36 @@
 # Changelog
 
+## 13.4.1
+
+- Upgrading from upstream version 13.4.0 -> 13.4.1
+
+> Upstream v13.4.1: https://github.com/grafana/grafana/releases/tag/v13.4.1
+>
+> [Download page](https://grafana.com/grafana/download/13.4.1)
+> [What's new highlights](https://grafana.com/docs/grafana/latest/whatsnew/)
+>
+> ### Security
+>
+> - Security: Fix CVE-2026-110329
+> - Security: Fix CVE-2026-111006
+> - Security: Fix CVE-2026-119063
+> - Security: Fix CVE-2026-130388
+> - Security: Fix CVE-2026-130389
+> - Security: Fix CVE-2026-130404
+> - Security: Fix CVE-2026-142621
+>
+> ### Features and enhancements
+>
+> - **Git Sync:** Keep user annotations in files and report the ones it ignores [#140177](https://github.com/grafana/grafana/pull/140177), [@grafana-writer[bot]](https://github.com/grafana-writer[bot])
+> - **Provisioning:** Stop requesting branches when the branch can't be changed [#140114](https://github.com/grafana/grafana/pull/140114), [@grafana-writer[bot]](https://github.com/grafana-writer[bot])
+>
+> ### Bug fixes
+>
+> - **Dashboards:** Fix crash when a constant variable references itself [#140829](https://github.com/grafana/grafana/pull/140829), [@ivanortegaalba](https://github.com/ivanortegaalba)
+> - **Dashboards:** Keep row and tab variables working after undoing a layout switch [#140297](https://github.com/grafana/grafana/pull/140297), [@jackeddisciple](https://github.com/jackeddisciple)
+> - **Dashboards:** Reject v2 specs on v0 and v1 updates [#140663](https://github.com/grafana/grafana/pull/140663), [@grafana-writer[bot]](https://github.com/grafana-writer[bot])
+> - **Public dashboards:** Fix rendering across organizations [#140559](https://github.com/grafana/grafana/pull/140559), [@grafana-writer[bot]](https://github.com/grafana-writer[bot])
+
 ## 13.4.0
 
 - Upgrading from upstream version 13.3.2 -> 13.4.0
