@@ -1,5 +1,13 @@
 # Changelog
 
+## 17.0.5
+
+- Upgrading from upstream version 17.0.4 -> 17.0.5
+
+> Upstream v17.0.5: https://codeberg.org/forgejo/forgejo/releases/tag/v17.0.5
+>
+> See https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md
+
 ## 17.0.4
 
 - Upgrading from upstream version 17.0.3 -> 17.0.4

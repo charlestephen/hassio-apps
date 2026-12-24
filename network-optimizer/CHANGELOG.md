@@ -1,5 +1,75 @@
 # Changelog
 
+## 2.12.8
+
+- Upgrading from upstream version 2.12.7 -> 2.12.8
+
+> Upstream v2.12.8: https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.8
+>
+> > **On-Site Agent update (optional):** the v2.12.8 Agent fixes false flood Alerts from WAN Flood Protection. It also carries v2.12.6's support for a UniFi 5G or LTE modem plugged straight into a Gateway WAN port, and every Agent fix and improvement since v2.11.0. Open **Settings - Multi-Site / Agents**, expand your Site, and press **Upgrade**.
+>
+> Security Audit now finds the gaps in your zone-based firewall: modem web UIs your IoT or Guest Networks can reach, blocks that miss a Network, and Firewall Policies you don't need. Plus **Roam** support for the UniFi Express 7.
+>
+> See [v2.12.7 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.7), [v2.12.6 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.6), [v2.12.5 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.5), [v2.12.4 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.4), [v2.12.3 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.3), [v2.12.2 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.2), [v2.12.1 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.1), and [v2.12.0 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.0) for what's new in v2.12.0+.
+>
+> ## Security Audit
+>
+> The first three checks are for Sites on UniFi's zone-based firewall.
+>
+> - **Modem Management Exposed** - tells you when an untrusted Network (IoT or Guest, say) can reach SSH or the web UI of a modem, ONT, or Starlink dish you monitor, or of a UniFi cellular modem. **Fix it for me** drafts the block as a Change Control Plan for you to review, without cutting off Network Optimizer or your On-Site Agents.
+> - **Incomplete Block** - when you block a private subnet in the External Zone (your modem's, say) for one Network, Security Audit now names any untrusted Network, or Device with its own Allow Policy, that can still reach it.
+> - **Redundant Rule** - points out a Firewall Policy that another of your Policies already covers, so you can clean it up. **Orphaned Rule**, for a Policy that names a Network you've deleted, now works with the zone-based firewall too.
+> - **Device Without Fixed IP** - points out a Firewall Policy or Port Forward that names an IP address your DHCP server could give to a different Device.
+> - **UniFi Express 7 as an Access Point** - Security Audit now checks its Switch ports too, and tells you to make each change in the UniFi mobile app, because Port Manager doesn't list them. When an Express or Express 7 is your Gateway, UniFi can only turn its LAN port on or off, so advice for that port now says to disable it or connect a managed Switch.
+> - **Fix: with a UniFi cellular WAN, Security Audit could miss a Network's internet access or a VPN leak** - UniFi's own Block Policy for Networks you leave off the cellular WAN covers only that WAN, but Security Audit counted it for every WAN. After you upgrade, you could see a new Finding for a Security or Management Network, or **VPN Kill Switch Not Enforced**.
+>
+> ## Client Performance
+>
+> - **Roam on the UniFi Express 7** (#1285, thanks @tempeduck for the research) - with AP Telemetry turned on, **Roam** can now ask a Client to move to an Express 7, to leave one on 6 GHz as well as 5 GHz, and to leave one that's a mesh Access Point. The Dream Router 7 should work the same way, but neither can ask an MLO Client to leave yet.
+> - **Fix: Change Band left out a 6 GHz Radio running at 320 MHz** - it could ask the Client to move to 2.4 GHz instead, or tell you the Access Point had no other band.
+>
+> ## Wi-Fi Optimizer
+>
+> - **Fix: Run quick scan did nothing on an Access Point that doesn't support it** (#1514, thanks @dMopp for the testing) - UniFi Network refuses quick scans on some models, like the UK-Ultra and UAP-AC-Pro. Wi-Fi Optimizer now says which Access Points need an Airtime Scan in UniFi Network instead, and shows an error if a quick scan doesn't start.
+> - **Fix: an MLO mesh link to a UniFi Express 7 Gateway showed as one combined link** - the Gateway's entry on the **Access Points** card now lists each band with its own signal and rates. Wi-Fi Optimizer could also suggest a narrower channel width on a band the mesh link was using.
+>
+> ## Monitoring - LAN Health
+>
+> - **Fix: a PC restarting could show as Link Flapping** - a PC can drop its link several times while it starts up, and LAN Health counted every drop. Each restart on a Client's Switch or Gateway port now counts once, so a few of them no longer raise an Alert.
+>
+> ## Fixes
+>
+> - **Fix: WAN Flood Protection could alert you to a flood that wasn't happening** - if you have it turned on, you could get a **WAN flood detected** Alert once your Gateway had dropped enough everyday internet scans, with the flood marked over about a minute later. The fix needs the v2.12.8 Agent on your Gateway.
+> - **Fix: Device SSH with a key couldn't sign in to a UniFi Express 7 used as an Access Point** - so Network Optimizer couldn't deploy the AP Agent to it. If a Device closes the connection for your Device SSH username, Network Optimizer now tries the same key as root.
+> - Also fixed: IP address fields labeled "IPS" in Change Control, and **DNS Exclusions** for Guest Networks staying locked in Security Audit after you changed **Allow Guest / Hotspot Public DNS**.
+>
+> ## Installation
+>
+> **Windows**: Download the MSI installer below
+>
+> **Docker (Upgrade)**:
+> ```bash
+> docker compose pull && docker compose up -d
+> ```
+>
+> **macOS** (native, recommended for accurate speed tests vs Docker Desktop):
+> ```bash
+> git clone https://github.com/Ozark-Connect/NetworkOptimizer.git && cd NetworkOptimizer && ./scripts/install-macos-native.sh
+> # or if you already have it cloned
+> cd NetworkOptimizer && git pull && ./scripts/install-macos-native.sh
+> ```
+>
+> **Proxmox**:
+> ```bash
+> bash -c "$(curl -fsSL https://raw.githubusercontent.com/Ozark-Connect/NetworkOptimizer/main/scripts/proxmox/install.sh)"
+> # or if you just need to update
+> pct exec <CT_ID> -- bash -c 'cd /opt/network-optimizer && docker compose pull && docker compose up -d && docker image prune -f'
+> ```
+>
+> For other platforms (Synology, QNAP, Unraid, native Linux) or new installations, see the [Deployment Guide](https://github.com/Ozark-Connect/NetworkOptimizer/blob/main/docker/DEPLOYMENT.md).
+>
+> Need a hand with an install or upgrade, or something not working right? Ask on the [Network Optimizer Discord](https://discord.gg/pHrmzbBCY3). Confirmed bugs and feature requests go to [GitHub Issues](https://github.com/Ozark-Connect/NetworkOptimizer/issues).
+
 ## 2.12.7
 
 - Upgrading from upstream version 2.12.5 -> 2.12.7
