@@ -1,5 +1,83 @@
 # Changelog
 
+## 4.4.0
+
+- Upgrading from upstream version 4.3.0 -> 4.4.0
+
+> Upstream v4.4.0: https://github.com/bluewave-labs/Checkmate/releases/tag/v4.4.0
+>
+> ## What's Changed
+>
+> **Monitor groups lead this release.** Monitors can be put into groups, and each monitor list shows one collapsible section per group. The first account can be protected with an optional setup token, the login and register pages no longer depend on the server answering before they render, and the app loads less code up front.
+>
+>   ### Features
+>
+>   - Monitor groups: a monitor can belong to one group, chosen on the monitor form. The Uptime, Infrastructure, PageSpeed and Docker lists show a card per group with its monitors' status counts, which opens to that group's table. Monitors with no group are listed separately
+>   - Groups are managed in a new "Groups" tab in Settings, where they can be created, renamed and deleted
+>   - A monitor's actions menu can add it to a group, move it to another group, or remove it from its group
+>   - Monitor lists can be filtered by group
+>   - Groups are available through the REST API, API keys and the MCP server
+>   - Optional setup token: set `SETUP_TOKEN` on the server and the first account can only be created by someone who enters the same value on the register page. Without it, registration works as before and the server logs a warning at startup while no account exists. The install command in the README generates one
+>   - The public status page's browser tab title shows the page's current health and updates as it changes (#4103)
+>   - The public status page's chart mode can be set in the URL with `?view=histogram` or `?view=heatmap`, and the URL follows the toggle (#4379)
+>   - Swedish translation (#4411)
+>
+>   ### Fixes
+>
+>   - A status page can only reference monitors from its own team, and a deleted monitor is removed from every status page that listed it (#4215)
+>   - A monitor that was already down before a maintenance window or a pause no longer sends a second down notification when checks resume, and a monitor that recovers in the meantime sends its recovery and closes its incident (#4200)
+>   - Hardware monitors keep a threshold alert open when a single check fails. It was resolved and the alert counters reset, even though the server was still over its limit (#4422)
+>   - Telegram alerts whose error text contains HTML are delivered. Telegram rejected them and the alert was lost. Long messages are shortened to Telegram's limit (#4106)
+>   - ntfy alerts are delivered for monitors with emoji or non-Latin characters in their name (#4420)
+>   - Deleting a monitor removes it from its maintenance windows (#4428)
+>   - The monitor search matches text literally. Searching for text such as `(eu` returned an error (#4424)
+>   - Renaming a tag to a name that is taken returns a clear 409 instead of a server error (#4425)
+>   - The geo checks map loads. The content security policy blocked its worker and map tiles (#3964)
+>   - Migration 0009 resumes from its backup after an interrupted run, instead of failing on every start or leaving check history in the backup collection (#4419)
+>   - Helm chart: a startup probe keeps a pod from being restarted while database migrations are still running (#4416)
+>   - The login and register pages share one setup check. The login form shows without waiting for it, and the register page shows "Unable to reach server" and retries when the server does not answer, instead of the first-account form
+>   - When a session expires, the app signs out and goes to the login page without a full reload. Opening the login page while signed in goes to the dashboard
+>   - Two registrations arriving at the same moment on a new install can no longer both become superadmin
+>   - A status page that does not exist or is unpublished shows "Status page not found" instead of a blank page
+>   - A page that fails to render shows an error with a Reload button instead of a blank screen, and the app reloads once when a file from an older version can no longer be fetched after an upgrade
+>
+>   ### Performance
+>
+>   - Languages other than English are loaded only when selected, which cuts the main script from 1,329 kB to 849 kB gzipped
+>   - The public status page and the login pages no longer load the signed-in app's code
+>   - Response time charts render one tooltip per chart instead of one per bar, so opening a group or a long monitor list is faster
+>   - The page loading spinner waits 250 ms before it appears, so fast page changes no longer flash it
+>
+>   ### Upgrade notes
+>
+>   - One new optional environment variable: `SETUP_TOKEN`. It is only read while no account exists, so existing installs do not need it. Hosting templates that want to protect first-time setup should pass it through
+>   - No new migrations
+>   - API change: `GET /auth/users/superadmin` returns `{ superAdminExists, setupTokenRequired }` in `data` instead of a bare boolean
+>   - API change: `POST /auth/register` accepts `setupToken`. It returns 403 when the token is wrong or missing, and 409 when another registration is still running
+>   - API change: monitors carry a `groupId`, and groups have their own endpoints under `/groups`
+>   - API change: `PATCH /tags/:id` returns 409 when the name is taken
+>   - Helm chart: new values `api.probes.startup` and `worker.probes.startup`, allowing up to 30 minutes by default
+>
+>   ### Maintenance
+>
+>   - Build, format and lint checks run only for the side of the repo a pull request changes
+>   - Telegram and Matrix share one HTML escape helper
+>   - The four monitor lists share one actions menu and one list controller
+>   - The `version` script stages the client and server package files together
+>   - NoctHost is added to the one-click deployments in the README (#4414)
+>
+> ## New Contributors
+> * @gthotla made their first contribution in https://github.com/bluewave-labs/Checkmate/pull/4379
+> * @Collert made their first contribution in https://github.com/bluewave-labs/Checkmate/pull/4106
+> * @cccampb2 made their first contribution in https://github.com/bluewave-labs/Checkmate/pull/4103
+> * @0xNorin made their first contribution in https://github.com/bluewave-labs/Checkmate/pull/4411
+> * @dakshhhhh16 made their first contribution in https://github.com/bluewave-labs/Checkmate/pull/4416
+> * @DanielChernov7 made their first contribution in https://github.com/bluewave-labs/Checkmate/pull/4414
+> * @NotAFlightRisk made their first contribution in https://github.com/bluewave-labs/Checkmate/pull/4420
+> * @KrishnDhola made their first contribution in https://github.com/bluewave-labs/Checkmate/pull/4422
+>
+> **Full Changelog**: https://github.com/bluewave-labs/Checkmate/compare/v4.3.0...v4.4.0
+
 ## 4.3.0
 
 - Upgrading from upstream version 4.2.1 -> 4.3.0
