@@ -1,5 +1,94 @@
 # Changelog
 
+## 2.12.12
+
+- Upgrading from upstream version 2.12.8 -> 2.12.12
+
+> Upstream v2.12.12: https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.12
+>
+> > **On-Site Agent update (optional; the v2.12.10 Agent, unchanged in v2.12.11-v2.12.12):** the On-Gateway Agent lets Automatic Blocking act within seconds on the malicious hosts CyberSecure flags. It also carries every Agent fix and improvement since v2.11.0. Open **Settings - Multi-Site / Agents**, expand your Site, and press **Upgrade**. If you updated the Agent on v2.12.10-preview2, or on v2.12.10-v2.12.11, you're set.
+>
+> The new **All Clients** page on Client Performance puts every Client on your Site in one live table. The Signal Map now models open-air coverage between buildings, with height and tilt for each Access Point. Also a faster 7d Throughput chart, LAN Health fixes and new Mesh Backhaul charts, and a fix for a stuck "Reconnecting..." dialog. Performance Tweaks are unlocked on UniFi OS 6.2.6 EA for the UCG line (if you use PostgreSQL on SSD, update that tweak before you install it).
+>
+> See [v2.12.11 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.11), [v2.12.10 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.10), [v2.12.9 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.9), [v2.12.8 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.8), [v2.12.7 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.7), [v2.12.6 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.6), [v2.12.5 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.5), [v2.12.4 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.4), [v2.12.3 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.3), [v2.12.2 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.2), [v2.12.1 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.1), and [v2.12.0 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.0) for what's new in v2.12.0+.
+>
+> ## Client Performance
+>
+> ### All Clients Live Table
+>
+> - **Live WAN and Total rates for every Client** - beside what each one is, where it connects, and its signal and link speed. Sort by a rate to see what's busy right now.
+> - **Teleport, VPN, and Tailscale Clients too** - Tailscale Clients show with the Tailscale connection configured. Live rates for these need an On-Gateway Agent, and a Tailscale Client connected through a relay has none.
+> - **Filters and presets** - by device type, Network, Access Point, or Switch. Offline Clients stay listed for 30 days, or as far back as you set.
+> - **Default View** - open Client Performance to your own device or to **All Clients**. It's saved per browser, so your phone can open to itself for a walk test while your desktop opens to the list.
+>
+> ### Throughput
+>
+> - **Faster 7d range** - from about 4 seconds to under one on a fast server, for a Wi-Fi Client that roams. Like 30d, it shows averages without the peak line.
+> - **Fix: an empty 1h chart for a wired Client on a Switch without SNMP** - a restart of Network Optimizer could also leave a false spike on that Client's chart.
+>
+> ### Connection
+>
+> - **SSIDs in Connection Events** - and with no events in the time range, a connected Client shows its latest one.
+>
+> ## Performance Tweaks
+>
+> - **UniFi OS 6.2.6 EA on the UCG line** - supported, verified against the UCG-Fiber and UCG-Max 6.2.6 firmware images.
+> - **PostgreSQL on SSD follows UniFi OS 6.2.6 EA to PostgreSQL 18** - that firmware upgrades UniFi Network's database, and the tweak moves the upgraded database to your SSD on the first boot. **If PostgreSQL on SSD is Active on your Gateway, press Update on its card before you install 6.2.6** (without it, a tweak last updated before v2.12.2 starts UniFi Network on data from the day you moved it to SSD).
+> - **If you're already on 6.2.6 EA with PostgreSQL on SSD, press Redeploy on its card (or Update, if that's what it shows)** - it moves the upgraded database to your SSD if it isn't there yet. If UniFi Network came up on old data after the upgrade, this also brings back your data from before it, and you'll need to redo any changes you've made since.
+>
+> ## Wi-Fi Optimizer - Signal Map
+>
+> - **Open-air coverage between buildings** - an outdoor Access Point's signal read too weak across a yard or lot, so the heatmap and Channel Recommendation now count the space between your drawn buildings as open air. Trees and vehicles aren't modeled, so treat it as a best case.
+> - **Height and Tilt for each Access Point** - set them in its popup, for a real or planned Access Point, and see how aiming a wall or pole mount down changes its coverage. Height follows the mount type until you set one, and goes up to 60 ft outside your buildings.
+> - **Fix: a wall-mounted Access Point imported from InnerSpace could face the wrong way** - to correct one you've already imported, import its floor again or set its **Facing** on the Signal Map.
+>
+> ## Monitoring - LAN Health
+>
+> - **Mesh Backhaul charts** - a mesh Link's page now charts link speed and signal on each band, in both directions. A backhaul that slows down in only one direction is easy to spot.
+> - **Fix: a drop could hide a Link's errors** (a wired Link between UniFi Devices, or a server's port) - a Link with a real fault could keep a **Link Score** near 100, so a score can go down when you upgrade.
+> - **Fix: a mesh backhaul still slow after a drop could read Resolved** - its **Mesh Rate Drop** or **MLO Link Rate Drop** can open again when you upgrade.
+>
+> ## Dashboard - Sites
+>
+> - **Hide a Site on your Dashboard** - handy for a planned Site, or one that's always dropping, and it only affects your account. A hidden Site still comes back with **New issue** if it goes offline or unhealthy after a day without trouble.
+>
+> ## Fixes
+>
+> - **Fix: "Reconnecting..." could stay up until you refreshed** - after a dropped connection, even with Network Optimizer up and reachable. After a restart, an open page also comes back in about 5 seconds instead of 20 to 40.
+> - **Fix: Live Traffic could label an app behind your reverse proxy as Network Optimizer** - a media server, for example, when Network Optimizer is behind that proxy too.
+> - **Fix: Guided Tours were shared by every account** (with two or more accounts) - one person taking or skipping a tour ended it for everyone else. Each account now keeps its own tour history, and **Guided Tours** on your account's **Security** page replays tours or turns the offers off.
+> - Live Traffic now sorts by any column in its grouped views.
+> - The **Audit Log** now records changes to an Access Point's placement on the Signal Map, with the old and new values.
+>
+> ## Installation
+>
+> **Windows**: Download the MSI installer below
+>
+> **Docker (Upgrade)**:
+> ```bash
+> docker compose pull && docker compose up -d
+> ```
+>
+> **macOS** (native, recommended for accurate speed tests vs Docker Desktop):
+> ```bash
+> git clone https://github.com/Ozark-Connect/NetworkOptimizer.git && cd NetworkOptimizer && ./scripts/install-macos-native.sh
+> # or if you already have it cloned
+> cd NetworkOptimizer && git pull && ./scripts/install-macos-native.sh
+> ```
+>
+> **Proxmox**:
+> ```bash
+> bash -c "$(curl -fsSL https://raw.githubusercontent.com/Ozark-Connect/NetworkOptimizer/main/scripts/proxmox/install.sh)"
+> # or if you just need to update
+> pct exec <CT_ID> -- bash -c 'cd /opt/network-optimizer && docker compose pull && docker compose up -d && docker image prune -f'
+> ```
+>
+> For other platforms (Synology, QNAP, Unraid, native Linux) or new installations, see the [Deployment Guide](https://github.com/Ozark-Connect/NetworkOptimizer/blob/main/docker/DEPLOYMENT.md).
+>
+> Need a hand with an install or upgrade, or something not working right? Ask on the [Network Optimizer Discord](https://discord.gg/pHrmzbBCY3). Confirmed bugs and feature requests go to [GitHub Issues](https://github.com/Ozark-Connect/NetworkOptimizer/issues).
+>
+> 3 older upstream releases omitted.
+
 ## 2.12.8
 
 - Upgrading from upstream version 2.12.7 -> 2.12.8
