@@ -1,10 +1,10 @@
 ---
 # Thin wrapper on the LinuxServer.io Speedtest Tracker image (lscr.io).
 build_from:
-  aarch64: lscr.io/linuxserver/speedtest-tracker:1.15.3
-  amd64: lscr.io/linuxserver/speedtest-tracker:1.15.3
+  aarch64: lscr.io/linuxserver/speedtest-tracker:1.19.0
+  amd64: lscr.io/linuxserver/speedtest-tracker:1.19.0
 upstream_repo: "alexjustesen/speedtest-tracker"
 upstream_build_from: true
 upstream_version_arg: SPEEDTEST_TRACKER_VERSION
 args:
-  SPEEDTEST_TRACKER_VERSION: "1.15.3"
+  SPEEDTEST_TRACKER_VERSION: "1.19.0"

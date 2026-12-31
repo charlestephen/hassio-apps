@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.20.26
+
+- Upgrading from upstream version 2.20.24 -> 2.20.26
+
+> Upstream v2.20.26: https://github.com/semaphoreui/semaphore/releases/tag/v2.20.26
+>
+> ## Bug fixes
+>
+> - Fixed a logic error in user updates where editing an already-Pro user could incorrectly re-trigger the Pro seat check, instead of applying it only when a user is newly promoted to Pro.
+>
+> [Full changelog from v2.20.25 to v2.20.26](https://github.com/semaphoreui/semaphore/compare/v2.20.25...v2.20.26)
+
 ## 2.20.24
 
 - Upgrading from upstream version 2.20.23 -> 2.20.24

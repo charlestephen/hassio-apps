@@ -1,5 +1,80 @@
 # Changelog
 
+## 2.12.13
+
+- Upgrading from upstream version 2.12.12 -> 2.12.13
+
+> Upstream v2.12.13: https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.13
+>
+> > **On-Site Agent update (optional; the v2.12.10 Agent, unchanged in v2.12.11-v2.12.13):** the On-Gateway Agent lets Automatic Blocking act within seconds on the malicious hosts CyberSecure flags. It also carries every Agent fix and improvement since v2.11.0. Open **Settings - Multi-Site / Agents**, expand your Site, and press **Upgrade**. If you updated the Agent on v2.12.10-preview2, or on v2.12.10-v2.12.12, you're set.
+>
+> SNMP that restarts itself when a Device stops reporting traffic, LAN Health links you can mark repaired (and fewer false loss bursts on mesh), less Access Point load from Client Performance, a **Band** filter for the **All Clients** table, a quieter **Needs Attention** plus a Roll Back fix in Change Control, and Performance Tweaks on the UXG-Max, and on UniFi OS 6.2.7 EA for the UCG line.
+>
+> See [v2.12.12 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.12), [v2.12.11 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.11), [v2.12.10 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.10), [v2.12.9 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.9), [v2.12.8 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.8), [v2.12.7 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.7), [v2.12.6 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.6), [v2.12.5 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.5), [v2.12.4 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.4), [v2.12.3 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.3), [v2.12.2 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.2), [v2.12.1 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.1), and [v2.12.0 release notes](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.12.0) for what's new in v2.12.0+.
+>
+> ## Coming Soon
+>
+> - **Device Details** - a page for each UniFi Device, with its charts, reboots, Alerts, and each port's LAN Health Score, plus a live list of what's using its CPU (with Gateway SSH or Device SSH configured). Try it now in [v2.13.0-preview2](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.13.0-preview2).
+>
+> ## Monitoring
+>
+> ### SNMP
+>
+> - **SNMP restarts itself when a Device stops reporting traffic** - when a Device still answers SNMP but its interface charts go empty, Network Optimizer turns SNMP off and back on for it, the way you would in UniFi Network (at most once an hour, and less often when it keeps happening). An Info Alert tells you it worked, and a Warning tells you it didn't, that it keeps coming back, or that the UniFi account can't change Device settings.
+> - **Known issue: a Device with idle interfaces can get an SNMP restart it doesn't need** - it can happen after a reboot or right after UniFi Network provisions it, and the **SNMP Counters Missing** or **SNMP Restarted** Alert that follows can be a false alarm. It's fixed in [v2.13.0-preview2](https://github.com/Ozark-Connect/NetworkOptimizer/releases/tag/v2.13.0-preview2).
+>
+> ### LAN Health
+>
+> - **Mark a link repaired** - resolve its Link Errors or Link Flapping Alert, or press **Mark Repaired** on its Finding (Packet Loss too), and the link's **Timeline** shows the repair. The Finding reads Resolved after a clean day under the traffic it used to fail in, and errors, drops, or loss after the repair count again.
+> - **Fix: links to a cellular modem or Device Bridge ignored their fabric probe** - LAN Health now counts its loss, as it does for an Access Point's.
+> - **Fix: a lone lost ping through a non-MLO mesh link read as a loss burst** - single-band mesh drops the odd ping, so one alone no longer counts. Wired and MLO mesh links still count every lost ping.
+> - **Fix: drops right after a Client's AP lock change counted against your links** - UniFi Network provisions every Access Point when an AP lock is added, changed, or removed. LAN Health now explains those drops from the Change Control record.
+>
+> ## Client Performance
+>
+> - **Fix: viewing a Wi-Fi Client covered by the AP Agent put extra load on its Access Point** - the page made the Access Point report to the Console several times a second (on a UX7, whose Access Point is the Gateway, CPU went from about 18% to 40%). A page left on a phone in the background, or on a PC gone to sleep, kept polling for up to 30 minutes, and now waits until you're back.
+>
+> ### All Clients Live Table
+>
+> - **Band filter** - list only your 2.4, 5, or 6 GHz Clients, or leave a band out. The **Network** filter works on your phone now too.
+>
+> ## Config Optimizer - Performance Tweaks
+>
+> - **UniFi OS 6.2.7 EA on the UCG line** - supported, verified against the UCG-Fiber and UCG-Max 6.2.7 firmware images. **If PostgreSQL on SSD is Active and your Gateway is on a version before 6.2.6, press Update on its card (if it shows one) before you install 6.2.7** (without it, a tweak last updated before v2.12.2 starts UniFi Network on data from the day you moved it to SSD).
+> - **Fix: a UXG-Max read as unsupported** - the page offered it no tweaks, though Fan Control Tuning and Logging Offload support it (#1532, thanks @hmtellag-git for the report).
+>
+> ## Change Control
+>
+> - **Needs Attention leaves out Sites you hid on the Dashboard** - anything a hidden Site raises after you hid it still shows.
+> - **Fix: Return to Baseline and Roll Back couldn't remove a Client's lock to an Access Point** - the Plan failed, and the Client stayed locked.
+>
+> ## Installation
+>
+> **Windows**: Download the MSI installer below
+>
+> **Docker (Upgrade)**:
+> ```bash
+> docker compose pull && docker compose up -d
+> ```
+>
+> **macOS** (native, recommended for accurate speed tests vs Docker Desktop):
+> ```bash
+> git clone https://github.com/Ozark-Connect/NetworkOptimizer.git && cd NetworkOptimizer && ./scripts/install-macos-native.sh
+> # or if you already have it cloned
+> cd NetworkOptimizer && git pull && ./scripts/install-macos-native.sh
+> ```
+>
+> **Proxmox**:
+> ```bash
+> bash -c "$(curl -fsSL https://raw.githubusercontent.com/Ozark-Connect/NetworkOptimizer/main/scripts/proxmox/install.sh)"
+> # or if you just need to update
+> pct exec <CT_ID> -- bash -c 'cd /opt/network-optimizer && docker compose pull && docker compose up -d && docker image prune -f'
+> ```
+>
+> For other platforms (Synology, QNAP, Unraid, native Linux) or new installations, see the [Deployment Guide](https://github.com/Ozark-Connect/NetworkOptimizer/blob/main/docker/DEPLOYMENT.md).
+>
+> Need a hand with an install or upgrade, or something not working right? Ask on the [Network Optimizer Discord](https://discord.gg/pHrmzbBCY3). Confirmed bugs and feature requests go to [GitHub Issues](https://github.com/Ozark-Connect/NetworkOptimizer/issues).
+
 ## 2.12.12
 
 - Upgrading from upstream version 2.12.8 -> 2.12.12

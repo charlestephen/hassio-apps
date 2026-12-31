@@ -1,4 +1,4 @@
-ARG BUILD_FROM=docker.io/rssbridge/rss-bridge:2026-09-30
+ARG BUILD_FROM=docker.io/rssbridge/rss-bridge:2026-12-19
 
 # Thin Home Assistant wrapper on the official RSS-Bridge image (Debian,
 # nginx + php-fpm, its own entrypoint already supervises both). No options,
