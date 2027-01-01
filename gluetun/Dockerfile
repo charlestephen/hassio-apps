@@ -1,4 +1,4 @@
-ARG BUILD_FROM=docker.io/qmcgaw/gluetun:v3.41.3
+ARG BUILD_FROM=docker.io/qmcgaw/gluetun:3.41.4
 
 # Thin Home Assistant wrapper on Gluetun's official image. Map HA options to
 # Gluetun environment variables, then exec upstream /gluetun-entrypoint.
@@ -11,7 +11,7 @@ USER root
 RUN apk upgrade --no-cache \
     && apk add --no-cache jq
 
-ARG GLUETUN_VERSION=3.41.3
+ARG GLUETUN_VERSION=3.41.4
 ENV GLUETUN_VERSION=${GLUETUN_VERSION}
 
 COPY rootfs/ /

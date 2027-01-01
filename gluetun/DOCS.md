@@ -2,7 +2,7 @@
 
 Lightweight VPN client for many commercial providers (and custom OpenVPN /
 WireGuard configs). This app wraps the official
-[`qmcgaw/gluetun`](https://hub.docker.com/r/qmcgaw/gluetun) image `v3.41.3`
+[`qmcgaw/gluetun`](https://hub.docker.com/r/qmcgaw/gluetun) image `3.41.4`
 ([qdm12/gluetun](https://github.com/qdm12/gluetun)) and **execs upstream**
 `/gluetun-entrypoint` after exporting HA options as Gluetun environment
 variables.
